@@ -1,0 +1,1 @@
+# Verified Toolchain & Dependencies\nJDK 17 | AGP 9.5.2 | Gradle 9.6.0 | compileSdk 36 | minSdk 24 | Room 2.8.5 (Java AP) | Material 1.14.0 | Navigation 2.10.2 | Lifecycle 2.11.1 | WorkManager 2.12.0.\n

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediaX Player</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_videos">Videos</string>
+    <string name="nav_music">Music</string>
+    <string name="nav_folders">Folders</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home & Status -->
+    <string name="home_dashboard_title">MediaX Dashboard</string>
+    <string name="status_scanning_library">Scanning device media library…</string>
+    <string name="status_library_ready">Media library foundation ready</string>
+    <string name="label_favorites">Favorites</string>
+
+    <!-- Permissions -->
+    <string name="permission_education_title">Media Library Access</string>
+    <string name="permission_education_body">MediaX Player needs read access to your videos and audio files to display your local media library. Private files remain untouched.</string>
+    <string name="permission_media_rationale_short">Grant media permission to index local videos and music.</string>
+    <string name="action_grant_access">Grant Access</string>
+    <string name="action_continue">Continue</string>
+
+    <!-- Section Summaries -->
+    <string name="section_videos_summary">%1$d local videos detected on device. Full video library UI &amp; player arrive in Phase 2–3.</string>
+    <string name="section_music_summary">%1$d local audio tracks detected on device. Full music library &amp; effects arrive in Phase 2–4.</string>
+    <string name="section_folders_foundation">Smart Folder Browser foundation ready (Phase 2 &amp; Phase 6).</string>
+    <string name="section_tools_foundation">Media Tools, Sharing &amp; Vault hub foundation ready (Phases 7–10).</string>
+    <string name="section_settings_foundation">Active Theme: %1$s. Full customization arrives in Phase 2 &amp; Phase 11.</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Something went wrong while processing your request.</string>
+    <string name="error_permission_denied">Permission denied. Please grant access in Settings.</string>
+    <string name="error_io_failure">Unable to read media storage right now.</string>
+    <string name="error_out_of_memory">Not enough memory available for this operation.</string>
+</resources>
