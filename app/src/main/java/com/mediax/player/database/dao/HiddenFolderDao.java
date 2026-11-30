@@ -20,4 +20,7 @@ public interface HiddenFolderDao {
 
     @Query("SELECT * FROM hidden_folders ORDER BY displayName ASC")
     LiveData<List<HiddenFolderEntity>> observeHiddenFolders();
+
+    @Query("SELECT bucketId FROM hidden_folders")
+    List<String> getHiddenBucketIdsSync();
 }

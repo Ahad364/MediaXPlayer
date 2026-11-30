@@ -8,10 +8,6 @@ import com.mediax.player.database.MediaXDatabase;
 import com.mediax.player.theme.ThemeManager;
 import com.mediax.player.utils.GlobalExceptionHandler;
 
-/**
- * Application entry point initializing core singletons, theme defaults,
- * Room database, and global uncaught exception handling.
- */
 public class MediaXApplication extends Application {
 
     private AppExecutors appExecutors;

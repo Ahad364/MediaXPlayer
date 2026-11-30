@@ -3,9 +3,6 @@ package com.mediax.player.data;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-/**
- * Generic immutable wrapper representing Loading, Success, or Error states for MVVM LiveData.
- */
 public final class Result<T> {
 
     public enum Status {

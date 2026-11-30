@@ -1,5 +1,4 @@
 #!/bin/sh
-# Minimal Gradle wrapper launcher (requires gradle/wrapper/gradle-wrapper.jar generated via 'gradle wrapper')
 APP_HOME=$(cd "$(dirname "$0")" && pwd -P)
 CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 if [ ! -f "$CLASSPATH" ]; then

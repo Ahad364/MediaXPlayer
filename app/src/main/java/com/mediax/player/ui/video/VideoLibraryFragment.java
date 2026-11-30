@@ -1,6 +1,9 @@
 package com.mediax.player.ui.video;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,35 +12,137 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.mediax.player.R;
-import com.mediax.player.databinding.FragmentSectionFoundationBinding;
-import com.mediax.player.model.MediaSummary;
+import com.mediax.player.adapter.VideoAdapter;
+import com.mediax.player.data.PreferenceManager;
+import com.mediax.player.data.Result;
+import com.mediax.player.databinding.FragmentVideoLibraryBinding;
+import com.mediax.player.model.VideoItem;
+import com.mediax.player.ui.player.VideoPlayerActivity;
+import com.mediax.player.utils.PermissionManager;
+import com.mediax.player.utils.ResponsiveUtils;
 import com.mediax.player.viewmodel.MainViewModel;
+
+import java.util.List;
 
 public class VideoLibraryFragment extends Fragment {
 
-    private FragmentSectionFoundationBinding binding;
+    private FragmentVideoLibraryBinding binding;
+    private MainViewModel viewModel;
+    private VideoAdapter adapter;
+    private boolean isGrid = true;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        binding = FragmentSectionFoundationBinding.inflate(inflater, container, false);
+        binding = FragmentVideoLibraryBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        binding.tvSectionTitle.setText(R.string.nav_videos);
-        MainViewModel vm = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
-        vm.getMediaSummary().observe(getViewLifecycleOwner(), result -> {
-            if (binding == null || !result.isSuccess() || result.getData() == null) return;
-            MediaSummary s = result.getData();
-            binding.tvSectionSubtitle.setText(getString(R.string.section_videos_summary, s.getVideoCount()));
+        viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
+        isGrid = viewModel.isGridViewEnabled();
+
+        adapter = new VideoAdapter(this::launchVideo);
+        applyLayoutManager();
+        binding.rvVideos.setAdapter(adapter);
+
+        binding.swipeRefresh.setOnRefreshListener(() -> viewModel.refreshMediaSummary());
+        binding.btnToggleView.setOnClickListener(v -> {
+            isGrid = !isGrid;
+            viewModel.setGridViewEnabled(isGrid);
+            applyLayoutManager();
         });
+        binding.btnSort.setOnClickListener(v -> showSortDialog());
+
+        binding.etSearchVideos.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                viewModel.setVideoSearchQuery(s == null ? "" : s.toString());
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        viewModel.getVideos().observe(getViewLifecycleOwner(), this::renderVideos);
+    }
+
+    private void applyLayoutManager() {
+        if (binding == null) return;
+        adapter.setGridMode(isGrid);
+        binding.rvVideos.setLayoutManager(isGrid
+                ? new GridLayoutManager(requireContext(), ResponsiveUtils.calculateVideoGridSpan(requireContext()))
+                : new LinearLayoutManager(requireContext()));
+        binding.btnToggleView.setIconResource(isGrid ? R.drawable.ic_list_view : R.drawable.ic_grid_view);
+    }
+
+    private void renderVideos(@NonNull Result<List<VideoItem>> result) {
+        if (binding == null) return;
+        binding.swipeRefresh.setRefreshing(result.isLoading());
+
+        if (result.isError()) {
+            binding.tvEmptyState.setVisibility(View.VISIBLE);
+            binding.tvEmptyState.setText(result.getErrorMessage());
+            binding.rvVideos.setVisibility(View.GONE);
+            return;
+        }
+
+        List<VideoItem> items = result.getData();
+        if (items == null || items.isEmpty()) {
+            binding.rvVideos.setVisibility(View.GONE);
+            binding.tvEmptyState.setVisibility(View.VISIBLE);
+            binding.tvEmptyState.setText(PermissionManager.hasVideoPermission(requireContext())
+                    ? R.string.empty_videos_message
+                    : R.string.permission_media_rationale_short);
+        } else {
+            binding.tvEmptyState.setVisibility(View.GONE);
+            binding.rvVideos.setVisibility(View.VISIBLE);
+            adapter.submitList(items);
+        }
+    }
+
+    private void showSortDialog() {
+        String[] labels = {
+                getString(R.string.sort_date_newest),
+                getString(R.string.sort_name_az),
+                getString(R.string.sort_size_largest),
+                getString(R.string.sort_duration_longest)
+        };
+        String[] keys = {
+                PreferenceManager.SORT_DATE_DESC,
+                PreferenceManager.SORT_NAME_ASC,
+                PreferenceManager.SORT_SIZE_DESC,
+                PreferenceManager.SORT_DURATION_DESC
+        };
+        String current = viewModel.getVideoSortOrder();
+        int checked = 0;
+        for (int i = 0; i < keys.length; i++) {
+            if (keys[i].equals(current)) checked = i;
+        }
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.action_sort_by)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    viewModel.setVideoSortOrder(keys[which]);
+                    dialog.dismiss();
+                })
+                .show();
+    }
+
+    private void launchVideo(@NonNull VideoItem item) {
+        Intent intent = new Intent(requireContext(), VideoPlayerActivity.class);
+        intent.putExtra(VideoPlayerActivity.EXTRA_URI, item.contentUri);
+        intent.putExtra(VideoPlayerActivity.EXTRA_TITLE, item.title);
+        intent.putExtra(VideoPlayerActivity.EXTRA_DURATION_MS, item.durationMs);
+        intent.putExtra(VideoPlayerActivity.EXTRA_RESOLUTION, item.getResolutionTag());
+        intent.putExtra(VideoPlayerActivity.EXTRA_SIZE_BYTES, item.sizeBytes);
+        startActivity(intent);
     }
 
     @Override

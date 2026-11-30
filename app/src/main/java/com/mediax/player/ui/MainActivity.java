@@ -14,13 +14,11 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.mediax.player.MediaXApplication;
 import com.mediax.player.R;
+import com.mediax.player.data.PreferenceManager;
 import com.mediax.player.databinding.ActivityMainBinding;
 import com.mediax.player.theme.ThemeManager;
 import com.mediax.player.viewmodel.MainViewModel;
 
-/**
- * Single-activity host managing top-level Material 3 Navigation across the 6 main destinations.
- */
 public class MainActivity extends AppCompatActivity {
 
     private ActivityMainBinding binding;
@@ -28,10 +26,18 @@ public class MainActivity extends AppCompatActivity {
     private NavController navController;
     private AppBarConfiguration appBarConfiguration;
 
+    private String appliedThemeId;
+    private boolean appliedDynamicColor;
+    private boolean appliedPrivacyMode;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         MediaXApplication app = (MediaXApplication) getApplication();
-        ThemeManager.applyTheme(this, app.getPreferenceManager().getSelectedThemeId());
+        PreferenceManager prefs = app.getPreferenceManager();
+        appliedThemeId = prefs.getSelectedThemeId();
+        appliedDynamicColor = prefs.isDynamicColorEnabled();
+        appliedPrivacyMode = prefs.isPrivacyModeEnabled();
+        ThemeManager.applyTheme(this, prefs);
 
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
@@ -59,6 +65,24 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        PreferenceManager prefs = ((MediaXApplication) getApplication()).getPreferenceManager();
+        if (!prefs.getSelectedThemeId().equals(appliedThemeId)
+                || prefs.isDynamicColorEnabled() != appliedDynamicColor) {
+            recreate();
+            return;
+        }
+        if (prefs.isPrivacyModeEnabled() != appliedPrivacyMode) {
+            appliedPrivacyMode = prefs.isPrivacyModeEnabled();
+            ThemeManager.applyPrivacyFlag(this, appliedPrivacyMode);
+        }
+        if (mainViewModel != null) {
+            mainViewModel.refreshMediaSummary();
+        }
+    }
+
     private void applyWindowInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -76,7 +100,9 @@ public class MainActivity extends AppCompatActivity {
         return super.onSupportNavigateUp();
     }
 
-    public MainViewModel getMainViewModel() {
-        return mainViewModel;
+    public void navigateToTab(int tabId) {
+        if (binding != null) {
+            binding.bottomNavigation.setSelectedItemId(tabId);
+        }
     }
 }

@@ -1,1 +1,1 @@
-# MediaX Player — Project Architecture (Phase 0)\nSee Phase 0 documentation baseline preserved in repository.\nPackage: com.mediax.player | Pattern: MVVM + Repository | UI: Material Design 3.\n
+# MediaX Player — Project Architecture (Phase 0 Baseline)\nPackage: com.mediax.player | MVVM + Repository | Material Design 3.\n

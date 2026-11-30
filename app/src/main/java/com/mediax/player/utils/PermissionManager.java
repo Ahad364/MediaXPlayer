@@ -10,12 +10,6 @@ import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
-import java.util.ArrayList;
-import java.util.List;
-
-/**
- * Scoped-storage and least-privilege runtime permission manager across Android 7–16+.
- */
 public final class PermissionManager {
 
     private PermissionManager() {
@@ -76,17 +70,6 @@ public final class PermissionManager {
             }
         }
         return false;
-    }
-
-    @NonNull
-    public static String[] filterMissingPermissions(@NonNull Context context, @NonNull String[] requested) {
-        List<String> missing = new ArrayList<>();
-        for (String perm : requested) {
-            if (!isGranted(context, perm)) {
-                missing.add(perm);
-            }
-        }
-        return missing.toArray(new String[0]);
     }
 
     private static boolean isGranted(@NonNull Context context, @NonNull String permission) {

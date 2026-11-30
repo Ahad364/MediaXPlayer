@@ -27,9 +27,6 @@ import com.mediax.player.database.entity.TransferHistoryEntity;
 import com.mediax.player.database.entity.UserPreferenceEntity;
 import com.mediax.player.database.entity.VideoBookmarkEntity;
 
-/**
- * Central Room database for MediaX Player metadata, history, playlists, and statistics.
- */
 @Database(
         entities = {
                 MediaHistoryEntity.class,
@@ -52,21 +49,13 @@ public abstract class MediaXDatabase extends RoomDatabase {
     private static volatile MediaXDatabase instance;
 
     public abstract MediaHistoryDao mediaHistoryDao();
-
     public abstract VideoBookmarkDao videoBookmarkDao();
-
     public abstract PlaylistDao playlistDao();
-
     public abstract FavoriteDao favoriteDao();
-
     public abstract CustomCoverDao customCoverDao();
-
     public abstract PlaybackStatDao playbackStatDao();
-
     public abstract TransferHistoryDao transferHistoryDao();
-
     public abstract HiddenFolderDao hiddenFolderDao();
-
     public abstract UserPreferenceDao userPreferenceDao();
 
     public static MediaXDatabase getInstance(@NonNull Context context) {

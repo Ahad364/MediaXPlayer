@@ -8,20 +8,10 @@ import androidx.room.PrimaryKey;
 public class TransferHistoryEntity {
     @PrimaryKey(autoGenerate = true)
     public long id;
-
-    @NonNull
-    public String direction = "SEND";
-
-    @NonNull
-    public String fileName = "";
-
+    @NonNull public String direction = "SEND";
+    @NonNull public String fileName = "";
     public long fileSizeBytes;
-
-    @NonNull
-    public String peerName = "";
-
-    @NonNull
-    public String status = "COMPLETED";
-
+    @NonNull public String peerName = "";
+    @NonNull public String status = "COMPLETED";
     public long timestamp;
 }

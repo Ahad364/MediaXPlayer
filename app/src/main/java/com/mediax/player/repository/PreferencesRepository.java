@@ -5,9 +5,6 @@ import androidx.annotation.NonNull;
 import com.mediax.player.data.PreferenceManager;
 import com.mediax.player.theme.ThemeManager;
 
-/**
- * Coordinates theme selection and user customization settings.
- */
 public class PreferencesRepository {
 
     private final PreferenceManager preferenceManager;

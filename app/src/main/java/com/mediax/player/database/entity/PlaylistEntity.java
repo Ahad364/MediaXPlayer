@@ -8,13 +8,8 @@ import androidx.room.PrimaryKey;
 public class PlaylistEntity {
     @PrimaryKey(autoGenerate = true)
     public long id;
-
-    @NonNull
-    public String name = "";
-
-    @NonNull
-    public String mediaType = "AUDIO";
-
+    @NonNull public String name = "";
+    @NonNull public String mediaType = "AUDIO";
     public long createdAt;
     public long updatedAt;
 }

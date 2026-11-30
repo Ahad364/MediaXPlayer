@@ -1,8 +1,5 @@
 package com.mediax.player.model;
 
-/**
- * Real device MediaStore count summary for the Phase 1 foundation dashboard.
- */
 public final class MediaSummary {
     private final int videoCount;
     private final int audioCount;

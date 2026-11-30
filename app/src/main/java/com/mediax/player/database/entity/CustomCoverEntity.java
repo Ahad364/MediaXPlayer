@@ -6,12 +6,7 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "custom_covers")
 public class CustomCoverEntity {
-    @PrimaryKey
-    @NonNull
-    public String mediaUri = "";
-
-    @NonNull
-    public String coverFilePath = "";
-
+    @PrimaryKey @NonNull public String mediaUri = "";
+    @NonNull public String coverFilePath = "";
     public long updatedAt;
 }

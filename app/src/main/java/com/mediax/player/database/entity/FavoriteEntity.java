@@ -6,15 +6,8 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "favorites")
 public class FavoriteEntity {
-    @PrimaryKey
-    @NonNull
-    public String mediaUri = "";
-
-    @NonNull
-    public String mediaType = "VIDEO";
-
-    @NonNull
-    public String title = "";
-
+    @PrimaryKey @NonNull public String mediaUri = "";
+    @NonNull public String mediaType = "VIDEO";
+    @NonNull public String title = "";
     public long addedAt;
 }

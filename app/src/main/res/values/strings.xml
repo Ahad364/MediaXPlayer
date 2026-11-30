@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MediaX Player</string>
+    <string name="splash_tagline">Cinema-grade playback, private &amp; fast</string>
+
+    <!-- Onboarding -->
+    <string name="onboard_title_1">Pro Video Experience</string>
+    <string name="onboard_desc_1">Enjoy crisp playback, speed controls, aspect scaling, and smart video organization.</string>
+    <string name="onboard_title_2">Rich Music &amp; Playlists</string>
+    <string name="onboard_desc_2">Browse songs, albums, artists, and build custom playlists stored locally on your device.</string>
+    <string name="onboard_title_3">Privacy-First &amp; Original Themes</string>
+    <string name="onboard_desc_3">Scoped storage permissions, 10+ dark-first themes, and zero unauthorized tracking.</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_next">Next</string>
+    <string name="action_get_started">Grant Access &amp; Start</string>
 
     <!-- Navigation -->
     <string name="nav_home">Home</string>
@@ -10,27 +22,90 @@
     <string name="nav_tools">Tools</string>
     <string name="nav_settings">Settings</string>
 
-    <!-- Home & Status -->
+    <!-- Home & Library -->
     <string name="home_dashboard_title">MediaX Dashboard</string>
     <string name="status_scanning_library">Scanning device media library…</string>
-    <string name="status_library_ready">Media library foundation ready</string>
+    <string name="status_library_ready">Media library synced with device storage</string>
     <string name="label_favorites">Favorites</string>
+    <string name="label_recently_played">Recently Played</string>
+    <string name="empty_history_message">Play a video or song to see your resume history here.</string>
+    <string name="hint_search_videos">Search videos or folders</string>
+    <string name="hint_search_music">Search songs, artists, or albums</string>
+    <string name="empty_videos_message">No videos found on this device.</string>
+    <string name="empty_music_message">No audio tracks found on this device.</string>
+    <string name="empty_playlists_message">No playlists yet. Tap Create Playlist to add one.</string>
+    <string name="empty_folders_message">No media folders found.</string>
+    <string name="folder_detail_format">Videos: %1$d
+Audio tracks: %2$d
+Total size: %3$s</string>
 
-    <!-- Permissions -->
+    <!-- Music Tabs & Playlists -->
+    <string name="tab_songs">Songs</string>
+    <string name="tab_albums">Albums</string>
+    <string name="tab_artists">Artists</string>
+    <string name="tab_playlists">Playlists</string>
+    <string name="action_create_playlist">Create Playlist</string>
+    <string name="hint_playlist_name">Playlist name</string>
+    <string name="action_create">Create</string>
+
+    <!-- Sorting & Actions -->
+    <string name="action_sort_by">Sort by</string>
+    <string name="action_toggle_layout">Toggle grid or list</string>
+    <string name="sort_date_newest">Date added (Newest)</string>
+    <string name="sort_name_az">Title (A–Z)</string>
+    <string name="sort_size_largest">File size (Largest)</string>
+    <string name="sort_duration_longest">Duration (Longest)</string>
+
+    <!-- Players -->
+    <string name="action_lock">Lock</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="label_playback_speed">Playback Speed</string>
+    <string name="label_video_info">Video Details</string>
+    <string name="title_now_playing">Now Playing</string>
+    <string name="error_playback_unsupported">This media format or codec is not supported by your device.</string>
+
+    <!-- Tools Hub -->
+    <string name="tools_subtitle">Modular utility suite rolling out across upcoming phases</string>
+    <string name="tool_wifi_share">Local Wi-Fi &amp; QR Sharing</string>
+    <string name="tool_phase_7">Scheduled for Phase 7 — Tokenized LAN transfer &amp; QR pairing</string>
+    <string name="tool_private_vault">Private Encrypted Vault &amp; App Lock</string>
+    <string name="tool_phase_8">Scheduled for Phase 8 — Android Keystore AES-256-GCM + Biometrics</string>
+    <string name="tool_video_to_audio">Video-to-Audio &amp; Format Converter</string>
+    <string name="tool_video_compressor">Video Compressor</string>
+    <string name="tool_phase_9">Scheduled for Phase 9 — Media3 Transformer background conversion</string>
+    <string name="tool_network_cast">Network Stream, Cast &amp; Android Auto</string>
+    <string name="tool_phase_10">Scheduled for Phase 10 — Google Cast SDK &amp; MediaLibraryService</string>
+    <string name="tool_roadmap_note">This screen lists genuine module integration targets without placeholder or fake outputs.</string>
+
+    <!-- Settings, Themes & Customization -->
+    <string name="title_themes">Themes &amp; Appearance</string>
+    <string name="label_dynamic_color">Use Wallpaper Dynamic Colors (Android 12+)</string>
+    <string name="title_customization">Home &amp; Privacy Customization</string>
+    <string name="subtitle_customization">Dashboard cards, default layout &amp; privacy screen protection</string>
+    <string name="pref_home_stats">Show library statistics on Home</string>
+    <string name="pref_home_quick_actions">Show quick action chips on Home</string>
+    <string name="pref_home_recent">Show recently played history on Home</string>
+    <string name="pref_video_grid_default">Use grid view in Video Library</string>
+    <string name="pref_privacy_mode">Privacy Mode (Block screenshots &amp; Recents preview)</string>
+    <string name="status_permission_granted">Media storage access granted</string>
+    <string name="status_permission_missing">Media permission not granted yet</string>
+    <string name="settings_reset_title">Reset Customization</string>
+    <string name="settings_reset_subtitle">Restore Midnight Purple theme and default dashboard layout</string>
+    <string name="settings_reset_message">Restore all theme and dashboard preferences back to defaults?</string>
+    <string name="action_reset">Reset</string>
+    <string name="title_about">About MediaX Player</string>
+    <string name="subtitle_about">Version, architecture &amp; scoped storage details</string>
+    <string name="about_body_format">MediaX Player %1$s
+
+Native Android (Java) • MVVM + Room
+Material Design 3 • Scoped Storage Compliant</string>
+
+    <!-- Permissions & Errors -->
     <string name="permission_education_title">Media Library Access</string>
     <string name="permission_education_body">MediaX Player needs read access to your videos and audio files to display your local media library. Private files remain untouched.</string>
     <string name="permission_media_rationale_short">Grant media permission to index local videos and music.</string>
     <string name="action_grant_access">Grant Access</string>
     <string name="action_continue">Continue</string>
-
-    <!-- Section Summaries -->
-    <string name="section_videos_summary">%1$d local videos detected on device. Full video library UI &amp; player arrive in Phase 2–3.</string>
-    <string name="section_music_summary">%1$d local audio tracks detected on device. Full music library &amp; effects arrive in Phase 2–4.</string>
-    <string name="section_folders_foundation">Smart Folder Browser foundation ready (Phase 2 &amp; Phase 6).</string>
-    <string name="section_tools_foundation">Media Tools, Sharing &amp; Vault hub foundation ready (Phases 7–10).</string>
-    <string name="section_settings_foundation">Active Theme: %1$s. Full customization arrives in Phase 2 &amp; Phase 11.</string>
-
-    <!-- Errors -->
     <string name="error_generic">Something went wrong while processing your request.</string>
     <string name="error_permission_denied">Permission denied. Please grant access in Settings.</string>
     <string name="error_io_failure">Unable to read media storage right now.</string>

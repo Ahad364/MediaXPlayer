@@ -23,4 +23,7 @@ public interface FavoriteDao {
 
     @Query("SELECT COUNT(*) FROM favorites")
     LiveData<Integer> observeCount();
+
+    @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE mediaUri = :uri)")
+    boolean isFavoriteSync(String uri);
 }

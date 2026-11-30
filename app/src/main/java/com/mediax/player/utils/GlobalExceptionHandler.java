@@ -5,10 +5,6 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-/**
- * Logs uncaught exceptions safely without exposing credentials or user media paths,
- * then delegates to the system default handler.
- */
 public final class GlobalExceptionHandler implements Thread.UncaughtExceptionHandler {
 
     private static final String TAG = "MediaXCrashGuard";

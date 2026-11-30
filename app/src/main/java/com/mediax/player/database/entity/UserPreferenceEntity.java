@@ -6,12 +6,7 @@ import androidx.room.PrimaryKey;
 
 @Entity(tableName = "user_preferences")
 public class UserPreferenceEntity {
-    @PrimaryKey
-    @NonNull
-    public String prefKey = "";
-
-    @NonNull
-    public String prefValue = "";
-
+    @PrimaryKey @NonNull public String prefKey = "";
+    @NonNull public String prefValue = "";
     public long updatedAt;
 }

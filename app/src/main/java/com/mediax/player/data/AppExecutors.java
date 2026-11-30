@@ -9,9 +9,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * Shared thread pools for Disk I/O, MediaStore scanning, Network I/O, and Main UI thread.
- */
 public final class AppExecutors {
 
     private static volatile AppExecutors instance;
@@ -23,7 +20,7 @@ public final class AppExecutors {
 
     private AppExecutors() {
         this.diskIO = Executors.newSingleThreadExecutor();
-        this.mediaScanIO = Executors.newFixedThreadPool(2);
+        this.mediaScanIO = Executors.newFixedThreadPool(3);
         this.networkIO = Executors.newFixedThreadPool(3);
         this.mainThread = new MainThreadExecutor();
     }
