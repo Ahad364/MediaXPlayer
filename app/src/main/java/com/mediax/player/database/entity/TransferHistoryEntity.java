@@ -1,13 +1,9 @@
 package com.mediax.player.database.entity;
-
 import androidx.annotation.NonNull;
-import androidx.room.Entity;
-import androidx.room.PrimaryKey;
-
+import androidx.room.*;
 @Entity(tableName = "transfer_history")
 public class TransferHistoryEntity {
-    @PrimaryKey(autoGenerate = true)
-    public long id;
+    @PrimaryKey(autoGenerate = true) public long id;
     @NonNull public String direction = "SEND";
     @NonNull public String fileName = "";
     public long fileSizeBytes;

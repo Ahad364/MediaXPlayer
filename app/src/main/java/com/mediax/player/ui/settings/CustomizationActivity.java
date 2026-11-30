@@ -4,6 +4,7 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.mediax.player.MediaXApplication;
 import com.mediax.player.R;
 import com.mediax.player.data.PreferenceManager;
@@ -33,13 +34,40 @@ public class CustomizationActivity extends AppCompatActivity {
         binding.switchGridView.setChecked(prefs.isGridViewEnabled());
         binding.switchPrivacyMode.setChecked(prefs.isPrivacyModeEnabled());
 
-        binding.switchHomeStats.setOnCheckedChangeListener((b, checked) -> prefs.setShowHomeStats(checked));
-        binding.switchHomeQuickActions.setOnCheckedChangeListener((b, checked) -> prefs.setShowHomeQuickActions(checked));
-        binding.switchHomeRecent.setOnCheckedChangeListener((b, checked) -> prefs.setShowHomeRecent(checked));
-        binding.switchGridView.setOnCheckedChangeListener((b, checked) -> prefs.setGridViewEnabled(checked));
-        binding.switchPrivacyMode.setOnCheckedChangeListener((b, checked) -> {
-            prefs.setPrivacyModeEnabled(checked);
-            ThemeManager.applyPrivacyFlag(this, checked);
+        binding.switchGestureBrightness.setChecked(prefs.isGestureBrightnessEnabled());
+        binding.switchGestureVolume.setChecked(prefs.isGestureVolumeEnabled());
+        binding.switchGestureSeek.setChecked(prefs.isGestureSeekEnabled());
+        binding.switchGestureDoubleTap.setChecked(prefs.isGestureDoubleTapEnabled());
+        binding.switchGesturePinch.setChecked(prefs.isGesturePinchZoomEnabled());
+        binding.switchAutoResume.setChecked(prefs.isAutoResumeVideo());
+        binding.btnDoubleTapSeconds.setText(getString(R.string.pref_double_tap_seconds_fmt, prefs.getDoubleTapSeekSeconds()));
+
+        binding.switchHomeStats.setOnCheckedChangeListener((b, c) -> prefs.setShowHomeStats(c));
+        binding.switchHomeQuickActions.setOnCheckedChangeListener((b, c) -> prefs.setShowHomeQuickActions(c));
+        binding.switchHomeRecent.setOnCheckedChangeListener((b, c) -> prefs.setShowHomeRecent(c));
+        binding.switchGridView.setOnCheckedChangeListener((b, c) -> prefs.setGridViewEnabled(c));
+        binding.switchPrivacyMode.setOnCheckedChangeListener((b, c) -> {
+            prefs.setPrivacyModeEnabled(c);
+            ThemeManager.applyPrivacyFlag(this, c);
+        });
+
+        binding.switchGestureBrightness.setOnCheckedChangeListener((b, c) -> prefs.setGestureBrightnessEnabled(c));
+        binding.switchGestureVolume.setOnCheckedChangeListener((b, c) -> prefs.setGestureVolumeEnabled(c));
+        binding.switchGestureSeek.setOnCheckedChangeListener((b, c) -> prefs.setGestureSeekEnabled(c));
+        binding.switchGestureDoubleTap.setOnCheckedChangeListener((b, c) -> prefs.setGestureDoubleTapEnabled(c));
+        binding.switchGesturePinch.setOnCheckedChangeListener((b, c) -> prefs.setGesturePinchZoomEnabled(c));
+        binding.switchAutoResume.setOnCheckedChangeListener((b, c) -> prefs.setAutoResumeVideo(c));
+
+        binding.btnDoubleTapSeconds.setOnClickListener(v -> {
+            final String[] labels = {"5s", "10s", "15s", "30s"};
+            final int[] values = {5, 10, 15, 30};
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.pref_double_tap_seconds)
+                    .setItems(labels, (d, idx) -> {
+                        prefs.setDoubleTapSeekSeconds(values[idx]);
+                        binding.btnDoubleTapSeconds.setText(getString(R.string.pref_double_tap_seconds_fmt, values[idx]));
+                    })
+                    .show();
         });
     }
 

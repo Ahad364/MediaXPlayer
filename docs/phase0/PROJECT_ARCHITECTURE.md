@@ -1,1 +1,1 @@
-# MediaX Player — Project Architecture (Phase 0 Baseline)\nPackage: com.mediax.player | MVVM + Repository | Material Design 3.\n
+# MediaX Player — Project Architecture\nMVVM + Repository | Material Design 3 | Java.\n

@@ -3,3 +3,4 @@
 -keep class * extends androidx.room.RoomDatabase
 -dontwarn androidx.room.paging.**
 -keep class com.mediax.player.model.** { *; }
+-keep class com.mediax.player.video.** { *; }

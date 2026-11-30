@@ -3,9 +3,8 @@
     <string name="app_name">MediaX Player</string>
     <string name="splash_tagline">Cinema-grade playback, private &amp; fast</string>
 
-    <!-- Onboarding -->
     <string name="onboard_title_1">Pro Video Experience</string>
-    <string name="onboard_desc_1">Enjoy crisp playback, speed controls, aspect scaling, and smart video organization.</string>
+    <string name="onboard_desc_1">Enjoy Media3 playback, subtitles, audio sync, A-B repeat, and smart gestures.</string>
     <string name="onboard_title_2">Rich Music &amp; Playlists</string>
     <string name="onboard_desc_2">Browse songs, albums, artists, and build custom playlists stored locally on your device.</string>
     <string name="onboard_title_3">Privacy-First &amp; Original Themes</string>
@@ -14,7 +13,6 @@
     <string name="action_next">Next</string>
     <string name="action_get_started">Grant Access &amp; Start</string>
 
-    <!-- Navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_videos">Videos</string>
     <string name="nav_music">Music</string>
@@ -22,7 +20,6 @@
     <string name="nav_tools">Tools</string>
     <string name="nav_settings">Settings</string>
 
-    <!-- Home & Library -->
     <string name="home_dashboard_title">MediaX Dashboard</string>
     <string name="status_scanning_library">Scanning device media library…</string>
     <string name="status_library_ready">Media library synced with device storage</string>
@@ -31,13 +28,26 @@
     <string name="empty_history_message">Play a video or song to see your resume history here.</string>
     <string name="hint_search_videos">Search videos or folders</string>
     <string name="hint_search_music">Search songs, artists, or albums</string>
-    <string name="empty_videos_message">No videos found on this device.</string>
+    <string name="empty_videos_message">No videos match the current filter.</string>
     <string name="empty_music_message">No audio tracks found on this device.</string>
     <string name="empty_playlists_message">No playlists yet. Tap Create Playlist to add one.</string>
     <string name="empty_folders_message">No media folders found.</string>
     <string name="folder_detail_format">Videos: %1$d
 Audio tracks: %2$d
 Total size: %3$s</string>
+
+    <!-- Video Filters & Custom Covers -->
+    <string name="filter_all">All</string>
+    <string name="filter_short">Under 5m</string>
+    <string name="filter_long">20m+</string>
+    <string name="action_play_from_start">Play from Start</string>
+    <string name="action_set_custom_cover">Set Custom Cover</string>
+    <string name="action_remove_custom_cover">Remove Custom Cover</string>
+    <string name="action_toggle_favorite">Toggle Favorite</string>
+    <string name="msg_custom_cover_saved">Custom video cover saved</string>
+    <string name="msg_custom_cover_removed">Custom video cover removed</string>
+    <string name="msg_added_favorite">Added to Favorites</string>
+    <string name="msg_removed_favorite">Removed from Favorites</string>
 
     <!-- Music Tabs & Playlists -->
     <string name="tab_songs">Songs</string>
@@ -56,9 +66,35 @@ Total size: %3$s</string>
     <string name="sort_size_largest">File size (Largest)</string>
     <string name="sort_duration_longest">Duration (Longest)</string>
 
-    <!-- Players -->
+    <!-- Phase 3 Video Player -->
     <string name="action_lock">Lock</string>
     <string name="action_unlock">Unlock</string>
+    <string name="action_reset_zoom">Reset Zoom</string>
+    <string name="action_audio_track">Audio</string>
+    <string name="action_subtitles">Subtitles</string>
+    <string name="title_audio_tracks">Select Audio Track</string>
+    <string name="title_subtitles">Subtitles &amp; Sync</string>
+    <string name="title_embedded_subtitles">Embedded Subtitle Track</string>
+    <string name="label_subtitles_off">Off</string>
+    <string name="action_load_external_subtitle">Load External .SRT / .VTT File</string>
+    <string name="action_subtitle_delay">Subtitle Delay (%1$d ms)</string>
+    <string name="action_audio_delay">Audio Delay (%1$d ms)</string>
+    <string name="msg_subtitles_loaded">Loaded %1$d subtitle cues</string>
+    <string name="msg_no_tracks_found">No selectable tracks found</string>
+    <string name="title_bookmarks">Video Bookmarks</string>
+    <string name="action_add_bookmark_now">+ Add Bookmark at %1$s</string>
+    <string name="hint_bookmark_note">Bookmark note (optional)</string>
+    <string name="action_save">Save</string>
+    <string name="action_jump">Jump</string>
+    <string name="action_delete">Delete</string>
+    <string name="msg_bookmark_saved">Bookmark saved</string>
+    <string name="msg_ab_point_b_after_a">Point B must be after Point A</string>
+    <string name="msg_screenshot_saved">Screenshot saved: %1$s</string>
+    <string name="msg_resumed_at">Resumed at %1$s</string>
+    <string name="hud_brightness">Brightness %1$d%%</string>
+    <string name="hud_volume">Volume %1$d%%</string>
+    <string name="title_player_tools">Advanced Video Tools</string>
+    <string name="action_rotate_screen">Rotate Screen</string>
     <string name="label_playback_speed">Playback Speed</string>
     <string name="label_video_info">Video Details</string>
     <string name="title_now_playing">Now Playing</string>
@@ -77,30 +113,38 @@ Total size: %3$s</string>
     <string name="tool_phase_10">Scheduled for Phase 10 — Google Cast SDK &amp; MediaLibraryService</string>
     <string name="tool_roadmap_note">This screen lists genuine module integration targets without placeholder or fake outputs.</string>
 
-    <!-- Settings, Themes & Customization -->
+    <!-- Settings, Themes & Gestures -->
     <string name="title_themes">Themes &amp; Appearance</string>
     <string name="label_dynamic_color">Use Wallpaper Dynamic Colors (Android 12+)</string>
-    <string name="title_customization">Home &amp; Privacy Customization</string>
-    <string name="subtitle_customization">Dashboard cards, default layout &amp; privacy screen protection</string>
+    <string name="title_customization">Home, Gestures &amp; Privacy</string>
+    <string name="subtitle_customization">Dashboard cards, video gestures &amp; privacy screen protection</string>
     <string name="pref_home_stats">Show library statistics on Home</string>
     <string name="pref_home_quick_actions">Show quick action chips on Home</string>
     <string name="pref_home_recent">Show recently played history on Home</string>
     <string name="pref_video_grid_default">Use grid view in Video Library</string>
     <string name="pref_privacy_mode">Privacy Mode (Block screenshots &amp; Recents preview)</string>
+    <string name="section_player_gestures">Video Player &amp; Gestures</string>
+    <string name="pref_auto_resume_video">Auto-resume videos from last position</string>
+    <string name="pref_gesture_brightness">Left vertical swipe for brightness</string>
+    <string name="pref_gesture_volume">Right vertical swipe for volume</string>
+    <string name="pref_gesture_seek">Horizontal swipe to seek</string>
+    <string name="pref_gesture_double_tap">Double-tap left/right to skip</string>
+    <string name="pref_gesture_pinch_zoom">Pinch to zoom &amp; pan</string>
+    <string name="pref_double_tap_seconds">Double-tap skip interval</string>
+    <string name="pref_double_tap_seconds_fmt">Double-tap skip interval: %1$ds</string>
     <string name="status_permission_granted">Media storage access granted</string>
     <string name="status_permission_missing">Media permission not granted yet</string>
     <string name="settings_reset_title">Reset Customization</string>
-    <string name="settings_reset_subtitle">Restore Midnight Purple theme and default dashboard layout</string>
-    <string name="settings_reset_message">Restore all theme and dashboard preferences back to defaults?</string>
+    <string name="settings_reset_subtitle">Restore Midnight Purple theme, gestures &amp; dashboard defaults</string>
+    <string name="settings_reset_message">Restore all theme, gesture, and dashboard preferences back to defaults?</string>
     <string name="action_reset">Reset</string>
     <string name="title_about">About MediaX Player</string>
-    <string name="subtitle_about">Version, architecture &amp; scoped storage details</string>
+    <string name="subtitle_about">Version, Media3 engine &amp; scoped storage details</string>
     <string name="about_body_format">MediaX Player %1$s
 
 Native Android (Java) • MVVM + Room
-Material Design 3 • Scoped Storage Compliant</string>
+AndroidX Media3 1.11.1 • Scoped Storage Compliant</string>
 
-    <!-- Permissions & Errors -->
     <string name="permission_education_title">Media Library Access</string>
     <string name="permission_education_body">MediaX Player needs read access to your videos and audio files to display your local media library. Private files remain untouched.</string>
     <string name="permission_media_rationale_short">Grant media permission to index local videos and music.</string>

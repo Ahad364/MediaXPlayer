@@ -1,82 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MediaX.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/mp_surface</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.MediaX.MidnightPurple</item>
-    </style>
-
-    <style name="Theme.MediaX.BaseDark" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/mp_primary</item>
-        <item name="colorOnPrimary">@color/mp_on_primary</item>
-        <item name="colorPrimaryContainer">@color/mp_primary_container</item>
-        <item name="colorSecondary">@color/mp_secondary</item>
-        <item name="android:colorBackground">@color/mp_surface</item>
-        <item name="colorSurface">@color/mp_surface</item>
-        <item name="colorSurfaceVariant">@color/mp_surface_variant</item>
-        <item name="colorOnSurface">@color/mp_on_surface</item>
-        <item name="colorOnSurfaceVariant">@color/mp_on_surface_variant</item>
-    </style>
-
+    <style name="Theme.MediaX.Splash" parent="Theme.SplashScreen"><item name="windowSplashScreenBackground">@color/mp_surface</item><item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item><item name="postSplashScreenTheme">@style/Theme.MediaX.MidnightPurple</item></style>
+    <style name="Theme.MediaX.BaseDark" parent="Theme.Material3.Dark.NoActionBar"><item name="colorPrimary">@color/mp_primary</item><item name="colorOnPrimary">@color/mp_on_primary</item><item name="colorPrimaryContainer">@color/mp_primary_container</item><item name="colorSecondary">@color/mp_secondary</item><item name="android:colorBackground">@color/mp_surface</item><item name="colorSurface">@color/mp_surface</item><item name="colorSurfaceVariant">@color/mp_surface_variant</item><item name="colorOnSurface">@color/mp_on_surface</item><item name="colorOnSurfaceVariant">@color/mp_on_surface_variant</item></style>
     <style name="Theme.MediaX.MidnightPurple" parent="Theme.MediaX.BaseDark" />
-
-    <style name="Theme.MediaX.OceanBlue" parent="Theme.MediaX.BaseDark">
-        <item name="colorPrimary">@color/ob_primary</item>
-        <item name="colorSurface">@color/ob_surface</item>
-        <item name="android:colorBackground">@color/ob_surface</item>
-    </style>
-
-    <style name="Theme.MediaX.EmeraldDark" parent="Theme.MediaX.BaseDark">
-        <item name="colorPrimary">@color/ed_primary</item>
-        <item name="colorSurface">@color/ed_surface</item>
-        <item name="android:colorBackground">@color/ed_surface</item>
-    </style>
-
-    <style name="Theme.MediaX.PureLight" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/pl_primary</item>
-        <item name="colorOnPrimary">@color/pl_on_primary</item>
-        <item name="colorPrimaryContainer">@color/pl_primary_container</item>
-        <item name="colorSurface">@color/pl_surface</item>
-        <item name="colorSurfaceVariant">@color/pl_surface_variant</item>
-        <item name="android:colorBackground">@color/pl_surface</item>
-        <item name="colorOnSurface">@color/pl_on_surface</item>
-        <item name="colorOnSurfaceVariant">@color/pl_on_surface_variant</item>
-    </style>
-
-    <style name="Theme.MediaX.AmoledBlack" parent="Theme.MediaX.BaseDark">
-        <item name="colorPrimary">@color/ab_primary</item>
-        <item name="colorSurface">@color/ab_surface</item>
-        <item name="colorSurfaceVariant">@color/ab_surface_variant</item>
-        <item name="android:colorBackground">@color/ab_surface</item>
-    </style>
-
-    <style name="Theme.MediaX.SunsetOrange" parent="Theme.MediaX.BaseDark">
-        <item name="colorPrimary">@color/so_primary</item>
-        <item name="colorSurface">@color/so_surface</item>
-        <item name="android:colorBackground">@color/so_surface</item>
-    </style>
-
-    <style name="Theme.MediaX.RosePink" parent="Theme.MediaX.BaseDark">
-        <item name="colorPrimary">@color/rp_primary</item>
-        <item name="colorSurface">@color/rp_surface</item>
-        <item name="android:colorBackground">@color/rp_surface</item>
-    </style>
-
-    <style name="Theme.MediaX.GraphiteGray" parent="Theme.MediaX.BaseDark">
-        <item name="colorPrimary">@color/gg_primary</item>
-        <item name="colorSurface">@color/gg_surface</item>
-        <item name="android:colorBackground">@color/gg_surface</item>
-    </style>
-
-    <style name="Theme.MediaX.CyberCyan" parent="Theme.MediaX.BaseDark">
-        <item name="colorPrimary">@color/cc_primary</item>
-        <item name="colorSurface">@color/cc_surface</item>
-        <item name="android:colorBackground">@color/cc_surface</item>
-    </style>
-
-    <style name="Theme.MediaX.RoyalGold" parent="Theme.MediaX.BaseDark">
-        <item name="colorPrimary">@color/rg_primary</item>
-        <item name="colorSurface">@color/rg_surface</item>
-        <item name="android:colorBackground">@color/rg_surface</item>
-    </style>
+    <style name="Theme.MediaX.OceanBlue" parent="Theme.MediaX.BaseDark"><item name="colorPrimary">@color/ob_primary</item><item name="colorSurface">@color/ob_surface</item><item name="android:colorBackground">@color/ob_surface</item></style>
+    <style name="Theme.MediaX.EmeraldDark" parent="Theme.MediaX.BaseDark"><item name="colorPrimary">@color/ed_primary</item><item name="colorSurface">@color/ed_surface</item><item name="android:colorBackground">@color/ed_surface</item></style>
+    <style name="Theme.MediaX.PureLight" parent="Theme.Material3.Light.NoActionBar"><item name="colorPrimary">@color/pl_primary</item><item name="colorOnPrimary">@color/pl_on_primary</item><item name="colorPrimaryContainer">@color/pl_primary_container</item><item name="colorSurface">@color/pl_surface</item><item name="colorSurfaceVariant">@color/pl_surface_variant</item><item name="android:colorBackground">@color/pl_surface</item><item name="colorOnSurface">@color/pl_on_surface</item><item name="colorOnSurfaceVariant">@color/pl_on_surface_variant</item></style>
+    <style name="Theme.MediaX.AmoledBlack" parent="Theme.MediaX.BaseDark"><item name="colorPrimary">@color/ab_primary</item><item name="colorSurface">@color/ab_surface</item><item name="colorSurfaceVariant">@color/ab_surface_variant</item><item name="android:colorBackground">@color/ab_surface</item></style>
+    <style name="Theme.MediaX.SunsetOrange" parent="Theme.MediaX.BaseDark"><item name="colorPrimary">@color/so_primary</item><item name="colorSurface">@color/so_surface</item><item name="android:colorBackground">@color/so_surface</item></style>
+    <style name="Theme.MediaX.RosePink" parent="Theme.MediaX.BaseDark"><item name="colorPrimary">@color/rp_primary</item><item name="colorSurface">@color/rp_surface</item><item name="android:colorBackground">@color/rp_surface</item></style>
+    <style name="Theme.MediaX.GraphiteGray" parent="Theme.MediaX.BaseDark"><item name="colorPrimary">@color/gg_primary</item><item name="colorSurface">@color/gg_surface</item><item name="android:colorBackground">@color/gg_surface</item></style>
+    <style name="Theme.MediaX.CyberCyan" parent="Theme.MediaX.BaseDark"><item name="colorPrimary">@color/cc_primary</item><item name="colorSurface">@color/cc_surface</item><item name="android:colorBackground">@color/cc_surface</item></style>
+    <style name="Theme.MediaX.RoyalGold" parent="Theme.MediaX.BaseDark"><item name="colorPrimary">@color/rg_primary</item><item name="colorSurface">@color/rg_surface</item><item name="android:colorBackground">@color/rg_surface</item></style>
 </resources>

@@ -14,6 +14,14 @@ public class PreferenceManager {
     public static final String SORT_SIZE_DESC = "size_desc";
     public static final String SORT_DURATION_DESC = "duration_desc";
 
+    public static final String FILTER_ALL = "all";
+    public static final String FILTER_HD_720 = "hd_720";
+    public static final String FILTER_FHD_1080 = "fhd_1080";
+    public static final String FILTER_UHD_4K = "uhd_4k";
+    public static final String FILTER_SHORT = "short_5m";
+    public static final String FILTER_LONG = "long_20m";
+    public static final String FILTER_FAVORITES = "favorites";
+
     private static final String PREFS_NAME = "mediax_user_prefs";
 
     private static final String KEY_THEME_ID = "selected_theme_id";
@@ -26,86 +34,54 @@ public class PreferenceManager {
     private static final String KEY_HOME_RECENT = "home_show_recent";
     private static final String KEY_HOME_QUICK_ACTIONS = "home_show_quick_actions";
 
+    // Phase 3 Video Gesture & Resume Preferences
+    private static final String KEY_GESTURE_BRIGHTNESS = "gesture_brightness";
+    private static final String KEY_GESTURE_VOLUME = "gesture_volume";
+    private static final String KEY_GESTURE_SEEK = "gesture_seek";
+    private static final String KEY_GESTURE_DOUBLE_TAP = "gesture_double_tap";
+    private static final String KEY_GESTURE_PINCH_ZOOM = "gesture_pinch_zoom";
+    private static final String KEY_DOUBLE_TAP_SECONDS = "double_tap_seconds";
+    private static final String KEY_AUTO_RESUME_VIDEO = "auto_resume_video";
+
     private final SharedPreferences prefs;
 
     public PreferenceManager(@NonNull Context context) {
-        this.prefs = context.getApplicationContext()
-                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        this.prefs = context.getApplicationContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 
-    @NonNull
-    public String getSelectedThemeId() {
-        return prefs.getString(KEY_THEME_ID, ThemeRegistry.THEME_MIDNIGHT_PURPLE);
-    }
+    @NonNull public String getSelectedThemeId() { return prefs.getString(KEY_THEME_ID, ThemeRegistry.THEME_MIDNIGHT_PURPLE); }
+    public void setSelectedThemeId(@NonNull String themeId) { prefs.edit().putString(KEY_THEME_ID, themeId).apply(); }
+    public boolean isDynamicColorEnabled() { return prefs.getBoolean(KEY_DYNAMIC_COLOR, false); }
+    public void setDynamicColorEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_DYNAMIC_COLOR, enabled).apply(); }
+    public boolean isOnboardingCompleted() { return prefs.getBoolean(KEY_ONBOARDING_DONE, false); }
+    public void setOnboardingCompleted(boolean completed) { prefs.edit().putBoolean(KEY_ONBOARDING_DONE, completed).apply(); }
+    public boolean isGridViewEnabled() { return prefs.getBoolean(KEY_GRID_VIEW, true); }
+    public void setGridViewEnabled(boolean grid) { prefs.edit().putBoolean(KEY_GRID_VIEW, grid).apply(); }
+    public boolean isPrivacyModeEnabled() { return prefs.getBoolean(KEY_PRIVACY_MODE, false); }
+    public void setPrivacyModeEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_PRIVACY_MODE, enabled).apply(); }
+    @NonNull public String getVideoSortOrder() { return prefs.getString(KEY_VIDEO_SORT, SORT_DATE_DESC); }
+    public void setVideoSortOrder(@NonNull String sortOrder) { prefs.edit().putString(KEY_VIDEO_SORT, sortOrder).apply(); }
+    public boolean isShowHomeStats() { return prefs.getBoolean(KEY_HOME_STATS, true); }
+    public void setShowHomeStats(boolean show) { prefs.edit().putBoolean(KEY_HOME_STATS, show).apply(); }
+    public boolean isShowHomeRecent() { return prefs.getBoolean(KEY_HOME_RECENT, true); }
+    public void setShowHomeRecent(boolean show) { prefs.edit().putBoolean(KEY_HOME_RECENT, show).apply(); }
+    public boolean isShowHomeQuickActions() { return prefs.getBoolean(KEY_HOME_QUICK_ACTIONS, true); }
+    public void setShowHomeQuickActions(boolean show) { prefs.edit().putBoolean(KEY_HOME_QUICK_ACTIONS, show).apply(); }
 
-    public void setSelectedThemeId(@NonNull String themeId) {
-        prefs.edit().putString(KEY_THEME_ID, themeId).apply();
-    }
-
-    public boolean isDynamicColorEnabled() {
-        return prefs.getBoolean(KEY_DYNAMIC_COLOR, false);
-    }
-
-    public void setDynamicColorEnabled(boolean enabled) {
-        prefs.edit().putBoolean(KEY_DYNAMIC_COLOR, enabled).apply();
-    }
-
-    public boolean isOnboardingCompleted() {
-        return prefs.getBoolean(KEY_ONBOARDING_DONE, false);
-    }
-
-    public void setOnboardingCompleted(boolean completed) {
-        prefs.edit().putBoolean(KEY_ONBOARDING_DONE, completed).apply();
-    }
-
-    public boolean isGridViewEnabled() {
-        return prefs.getBoolean(KEY_GRID_VIEW, true);
-    }
-
-    public void setGridViewEnabled(boolean grid) {
-        prefs.edit().putBoolean(KEY_GRID_VIEW, grid).apply();
-    }
-
-    public boolean isPrivacyModeEnabled() {
-        return prefs.getBoolean(KEY_PRIVACY_MODE, false);
-    }
-
-    public void setPrivacyModeEnabled(boolean enabled) {
-        prefs.edit().putBoolean(KEY_PRIVACY_MODE, enabled).apply();
-    }
-
-    @NonNull
-    public String getVideoSortOrder() {
-        return prefs.getString(KEY_VIDEO_SORT, SORT_DATE_DESC);
-    }
-
-    public void setVideoSortOrder(@NonNull String sortOrder) {
-        prefs.edit().putString(KEY_VIDEO_SORT, sortOrder).apply();
-    }
-
-    public boolean isShowHomeStats() {
-        return prefs.getBoolean(KEY_HOME_STATS, true);
-    }
-
-    public void setShowHomeStats(boolean show) {
-        prefs.edit().putBoolean(KEY_HOME_STATS, show).apply();
-    }
-
-    public boolean isShowHomeRecent() {
-        return prefs.getBoolean(KEY_HOME_RECENT, true);
-    }
-
-    public void setShowHomeRecent(boolean show) {
-        prefs.edit().putBoolean(KEY_HOME_RECENT, show).apply();
-    }
-
-    public boolean isShowHomeQuickActions() {
-        return prefs.getBoolean(KEY_HOME_QUICK_ACTIONS, true);
-    }
-
-    public void setShowHomeQuickActions(boolean show) {
-        prefs.edit().putBoolean(KEY_HOME_QUICK_ACTIONS, show).apply();
-    }
+    public boolean isGestureBrightnessEnabled() { return prefs.getBoolean(KEY_GESTURE_BRIGHTNESS, true); }
+    public void setGestureBrightnessEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_GESTURE_BRIGHTNESS, enabled).apply(); }
+    public boolean isGestureVolumeEnabled() { return prefs.getBoolean(KEY_GESTURE_VOLUME, true); }
+    public void setGestureVolumeEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_GESTURE_VOLUME, enabled).apply(); }
+    public boolean isGestureSeekEnabled() { return prefs.getBoolean(KEY_GESTURE_SEEK, true); }
+    public void setGestureSeekEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_GESTURE_SEEK, enabled).apply(); }
+    public boolean isGestureDoubleTapEnabled() { return prefs.getBoolean(KEY_GESTURE_DOUBLE_TAP, true); }
+    public void setGestureDoubleTapEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_GESTURE_DOUBLE_TAP, enabled).apply(); }
+    public boolean isGesturePinchZoomEnabled() { return prefs.getBoolean(KEY_GESTURE_PINCH_ZOOM, true); }
+    public void setGesturePinchZoomEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_GESTURE_PINCH_ZOOM, enabled).apply(); }
+    public int getDoubleTapSeekSeconds() { return prefs.getInt(KEY_DOUBLE_TAP_SECONDS, 10); }
+    public void setDoubleTapSeekSeconds(int seconds) { prefs.edit().putInt(KEY_DOUBLE_TAP_SECONDS, seconds).apply(); }
+    public boolean isAutoResumeVideo() { return prefs.getBoolean(KEY_AUTO_RESUME_VIDEO, true); }
+    public void setAutoResumeVideo(boolean enabled) { prefs.edit().putBoolean(KEY_AUTO_RESUME_VIDEO, enabled).apply(); }
 
     public void resetCustomizationPreferences() {
         prefs.edit()
@@ -116,6 +92,13 @@ public class PreferenceManager {
                 .putBoolean(KEY_HOME_STATS, true)
                 .putBoolean(KEY_HOME_RECENT, true)
                 .putBoolean(KEY_HOME_QUICK_ACTIONS, true)
+                .putBoolean(KEY_GESTURE_BRIGHTNESS, true)
+                .putBoolean(KEY_GESTURE_VOLUME, true)
+                .putBoolean(KEY_GESTURE_SEEK, true)
+                .putBoolean(KEY_GESTURE_DOUBLE_TAP, true)
+                .putBoolean(KEY_GESTURE_PINCH_ZOOM, true)
+                .putInt(KEY_DOUBLE_TAP_SECONDS, 10)
+                .putBoolean(KEY_AUTO_RESUME_VIDEO, true)
                 .apply();
     }
 }

@@ -1,6 +1,7 @@
 package com.mediax.player.viewmodel;
 
 import android.app.Application;
+import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -32,6 +33,7 @@ public class MainViewModel extends AndroidViewModel {
     private final MutableLiveData<String> videoQuery = new MutableLiveData<>("");
     private final MutableLiveData<String> audioQuery = new MutableLiveData<>("");
     private final MutableLiveData<String> videoSortOrder = new MutableLiveData<>();
+    private final MutableLiveData<String> videoFilterMode = new MutableLiveData<>(PreferenceManager.FILTER_ALL);
 
     private final LiveData<Result<MediaSummary>> mediaSummary;
     private final LiveData<Result<List<VideoItem>>> videos;
@@ -48,8 +50,10 @@ public class MainViewModel extends AndroidViewModel {
 
         this.mediaSummary = Transformations.switchMap(refreshTrigger, ignored -> mediaRepository.loadMediaSummary());
         this.videos = Transformations.switchMap(refreshTrigger, ignored ->
-                Transformations.switchMap(videoSortOrder, sort ->
-                        Transformations.switchMap(videoQuery, q -> mediaRepository.loadVideos(q, sort))
+                Transformations.switchMap(videoFilterMode, filter ->
+                        Transformations.switchMap(videoSortOrder, sort ->
+                                Transformations.switchMap(videoQuery, q -> mediaRepository.loadVideos(q, sort, filter))
+                        )
                 )
         );
         this.audioTracks = Transformations.switchMap(refreshTrigger, ignored ->
@@ -60,62 +64,47 @@ public class MainViewModel extends AndroidViewModel {
         );
     }
 
-    public LiveData<Result<MediaSummary>> getMediaSummary() {
-        return mediaSummary;
-    }
+    public LiveData<Result<MediaSummary>> getMediaSummary() { return mediaSummary; }
+    public LiveData<Result<List<VideoItem>>> getVideos() { return videos; }
+    public LiveData<Result<List<AudioItem>>> getAudioTracks() { return audioTracks; }
+    public LiveData<Result<List<FolderItem>>> getFolders() { return folders; }
+    public LiveData<List<MediaHistoryEntity>> observeRecentHistory() { return mediaRepository.observeRecentHistory(12); }
+    public LiveData<Integer> observeFavoritesCount() { return mediaRepository.observeFavoritesCount(); }
+    public LiveData<List<PlaylistEntity>> observePlaylists() { return mediaRepository.observePlaylists(); }
 
-    public LiveData<Result<List<VideoItem>>> getVideos() {
-        return videos;
-    }
-
-    public LiveData<Result<List<AudioItem>>> getAudioTracks() {
-        return audioTracks;
-    }
-
-    public LiveData<Result<List<FolderItem>>> getFolders() {
-        return folders;
-    }
-
-    public LiveData<List<MediaHistoryEntity>> observeRecentHistory() {
-        return mediaRepository.observeRecentHistory(12);
-    }
-
-    public LiveData<Integer> observeFavoritesCount() {
-        return mediaRepository.observeFavoritesCount();
-    }
-
-    public LiveData<List<PlaylistEntity>> observePlaylists() {
-        return mediaRepository.observePlaylists();
-    }
-
-    public void createPlaylist(@NonNull String name) {
-        mediaRepository.createPlaylist(name, "AUDIO");
-    }
-
-    public void setVideoSearchQuery(@NonNull String query) {
-        videoQuery.setValue(query);
-    }
-
-    public void setAudioSearchQuery(@NonNull String query) {
-        audioQuery.setValue(query);
-    }
+    public void createPlaylist(@NonNull String name) { mediaRepository.createPlaylist(name, "AUDIO"); }
+    public void setVideoSearchQuery(@NonNull String query) { videoQuery.setValue(query); }
+    public void setAudioSearchQuery(@NonNull String query) { audioQuery.setValue(query); }
+    public void setVideoFilterMode(@NonNull String filterMode) { videoFilterMode.setValue(filterMode); }
 
     public void setVideoSortOrder(@NonNull String sortOrder) {
         preferenceManager.setVideoSortOrder(sortOrder);
         videoSortOrder.setValue(sortOrder);
     }
 
-    @NonNull
-    public String getVideoSortOrder() {
-        return preferenceManager.getVideoSortOrder();
+    @NonNull public String getVideoSortOrder() { return preferenceManager.getVideoSortOrder(); }
+    public boolean isGridViewEnabled() { return preferenceManager.isGridViewEnabled(); }
+    public void setGridViewEnabled(boolean grid) { preferenceManager.setGridViewEnabled(grid); }
+
+    public void setCustomVideoCover(@NonNull String mediaUri, @NonNull Uri pickedImage, @NonNull MediaFoundationRepository.SimpleCallback cb) {
+        mediaRepository.saveCustomVideoCover(mediaUri, pickedImage, ok -> {
+            if (ok) refreshMediaSummary();
+            cb.onComplete(ok);
+        });
     }
 
-    public boolean isGridViewEnabled() {
-        return preferenceManager.isGridViewEnabled();
+    public void removeCustomVideoCover(@NonNull String mediaUri, @NonNull MediaFoundationRepository.SimpleCallback cb) {
+        mediaRepository.removeCustomVideoCover(mediaUri, ok -> {
+            if (ok) refreshMediaSummary();
+            cb.onComplete(ok);
+        });
     }
 
-    public void setGridViewEnabled(boolean grid) {
-        preferenceManager.setGridViewEnabled(grid);
+    public void toggleFavorite(@NonNull String uri, @NonNull String type, @NonNull String title, @NonNull MediaFoundationRepository.FavoriteCallback cb) {
+        mediaRepository.toggleFavorite(uri, type, title, ok -> {
+            refreshMediaSummary();
+            cb.onResult(ok);
+        });
     }
 
     public void refreshMediaSummary() {
@@ -123,14 +112,8 @@ public class MainViewModel extends AndroidViewModel {
         refreshTrigger.setValue((current == null ? 0 : current) + 1);
     }
 
-    @NonNull
-    public String getSelectedThemeId() {
-        return preferencesRepository.getSelectedThemeId();
-    }
-
-    public void selectTheme(@NonNull String themeId) {
-        preferencesRepository.setSelectedThemeId(themeId);
-    }
+    @NonNull public String getSelectedThemeId() { return preferencesRepository.getSelectedThemeId(); }
+    public void selectTheme(@NonNull String themeId) { preferencesRepository.setSelectedThemeId(themeId); }
 
     public void resetCustomization() {
         preferencesRepository.resetCustomization();

@@ -24,36 +24,94 @@
                 android:id="@+id/switch_home_stats"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="12dp"
+                android:paddingVertical="10dp"
                 android:text="@string/pref_home_stats" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_home_quick_actions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="12dp"
+                android:paddingVertical="10dp"
                 android:text="@string/pref_home_quick_actions" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_home_recent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="12dp"
+                android:paddingVertical="10dp"
                 android:text="@string/pref_home_recent" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_grid_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="12dp"
+                android:paddingVertical="10dp"
                 android:text="@string/pref_video_grid_default" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/switch_privacy_mode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingVertical="12dp"
+                android:paddingVertical="10dp"
                 android:text="@string/pref_privacy_mode" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/section_player_gestures"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorPrimary" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_auto_resume"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp"
+                android:text="@string/pref_auto_resume_video" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_gesture_brightness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp"
+                android:text="@string/pref_gesture_brightness" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_gesture_volume"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp"
+                android:text="@string/pref_gesture_volume" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_gesture_seek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp"
+                android:text="@string/pref_gesture_seek" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_gesture_double_tap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp"
+                android:text="@string/pref_gesture_double_tap" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_gesture_pinch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp"
+                android:text="@string/pref_gesture_pinch_zoom" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_double_tap_seconds"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/pref_double_tap_seconds" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

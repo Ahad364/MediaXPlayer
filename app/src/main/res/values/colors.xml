@@ -1,44 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="mp_primary">#A78BFA</color>
-    <color name="mp_on_primary">#1E103D</color>
-    <color name="mp_primary_container">#4C1D95</color>
-    <color name="mp_secondary">#C4B5FD</color>
-    <color name="mp_surface">#0F0B1A</color>
-    <color name="mp_surface_variant">#1B152C</color>
-    <color name="mp_on_surface">#F3F0FF</color>
-    <color name="mp_on_surface_variant">#B5AACF</color>
-
-    <color name="ob_primary">#38BDF8</color>
-    <color name="ob_surface">#081421</color>
-
-    <color name="ed_primary">#34D399</color>
-    <color name="ed_surface">#071A14</color>
-
-    <color name="pl_primary">#6D28D9</color>
-    <color name="pl_on_primary">#FFFFFF</color>
-    <color name="pl_primary_container">#EDE9FE</color>
-    <color name="pl_surface">#F8F7FC</color>
-    <color name="pl_surface_variant">#ECE8F6</color>
-    <color name="pl_on_surface">#141022</color>
-    <color name="pl_on_surface_variant">#5B5273</color>
-
-    <color name="ab_primary">#A78BFA</color>
-    <color name="ab_surface">#000000</color>
-    <color name="ab_surface_variant">#121216</color>
-
-    <color name="so_primary">#FB923C</color>
-    <color name="so_surface">#1A0F08</color>
-
-    <color name="rp_primary">#FB7185</color>
-    <color name="rp_surface">#1C0C14</color>
-
-    <color name="gg_primary">#9CA3AF</color>
-    <color name="gg_surface">#121316</color>
-
-    <color name="cc_primary">#22D3EE</color>
-    <color name="cc_surface">#07171B</color>
-
-    <color name="rg_primary">#FBBF24</color>
-    <color name="rg_surface">#1A1508</color>
+    <color name="mp_primary">#A78BFA</color><color name="mp_on_primary">#1E103D</color><color name="mp_primary_container">#4C1D95</color><color name="mp_secondary">#C4B5FD</color><color name="mp_surface">#0F0B1A</color><color name="mp_surface_variant">#1B152C</color><color name="mp_on_surface">#F3F0FF</color><color name="mp_on_surface_variant">#B5AACF</color>
+    <color name="ob_primary">#38BDF8</color><color name="ob_surface">#081421</color>
+    <color name="ed_primary">#34D399</color><color name="ed_surface">#071A14</color>
+    <color name="pl_primary">#6D28D9</color><color name="pl_on_primary">#FFFFFF</color><color name="pl_primary_container">#EDE9FE</color><color name="pl_surface">#F8F7FC</color><color name="pl_surface_variant">#ECE8F6</color><color name="pl_on_surface">#141022</color><color name="pl_on_surface_variant">#5B5273</color>
+    <color name="ab_primary">#A78BFA</color><color name="ab_surface">#000000</color><color name="ab_surface_variant">#121216</color>
+    <color name="so_primary">#FB923C</color><color name="so_surface">#1A0F08</color>
+    <color name="rp_primary">#FB7185</color><color name="rp_surface">#1C0C14</color>
+    <color name="gg_primary">#9CA3AF</color><color name="gg_surface">#121316</color>
+    <color name="cc_primary">#22D3EE</color><color name="cc_surface">#07171B</color>
+    <color name="rg_primary">#FBBF24</color><color name="rg_surface">#1A1508</color>
 </resources>

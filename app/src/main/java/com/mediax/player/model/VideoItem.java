@@ -15,17 +15,9 @@ public final class VideoItem {
     public final long dateAddedSec;
     @NonNull public final String mimeType;
 
-    public VideoItem(long id,
-                     @NonNull String contentUri,
-                     @NonNull String title,
-                     @NonNull String folderName,
-                     @NonNull String bucketId,
-                     long durationMs,
-                     long sizeBytes,
-                     int width,
-                     int height,
-                     long dateAddedSec,
-                     @NonNull String mimeType) {
+    public VideoItem(long id, @NonNull String contentUri, @NonNull String title, @NonNull String folderName,
+                     @NonNull String bucketId, long durationMs, long sizeBytes, int width, int height,
+                     long dateAddedSec, @NonNull String mimeType) {
         this.id = id;
         this.contentUri = contentUri;
         this.title = title;
@@ -37,6 +29,10 @@ public final class VideoItem {
         this.height = height;
         this.dateAddedSec = dateAddedSec;
         this.mimeType = mimeType;
+    }
+
+    public int getMinDimension() {
+        return Math.min(width, height);
     }
 
     @NonNull

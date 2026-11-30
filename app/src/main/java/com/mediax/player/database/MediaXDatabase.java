@@ -7,25 +7,8 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-import com.mediax.player.database.dao.CustomCoverDao;
-import com.mediax.player.database.dao.FavoriteDao;
-import com.mediax.player.database.dao.HiddenFolderDao;
-import com.mediax.player.database.dao.MediaHistoryDao;
-import com.mediax.player.database.dao.PlaybackStatDao;
-import com.mediax.player.database.dao.PlaylistDao;
-import com.mediax.player.database.dao.TransferHistoryDao;
-import com.mediax.player.database.dao.UserPreferenceDao;
-import com.mediax.player.database.dao.VideoBookmarkDao;
-import com.mediax.player.database.entity.CustomCoverEntity;
-import com.mediax.player.database.entity.FavoriteEntity;
-import com.mediax.player.database.entity.HiddenFolderEntity;
-import com.mediax.player.database.entity.MediaHistoryEntity;
-import com.mediax.player.database.entity.PlaybackStatEntity;
-import com.mediax.player.database.entity.PlaylistEntity;
-import com.mediax.player.database.entity.PlaylistItemEntity;
-import com.mediax.player.database.entity.TransferHistoryEntity;
-import com.mediax.player.database.entity.UserPreferenceEntity;
-import com.mediax.player.database.entity.VideoBookmarkEntity;
+import com.mediax.player.database.dao.*;
+import com.mediax.player.database.entity.*;
 
 @Database(
         entities = {
@@ -62,11 +45,7 @@ public abstract class MediaXDatabase extends RoomDatabase {
         if (instance == null) {
             synchronized (MediaXDatabase.class) {
                 if (instance == null) {
-                    instance = Room.databaseBuilder(
-                            context.getApplicationContext(),
-                            MediaXDatabase.class,
-                            DATABASE_NAME
-                    ).build();
+                    instance = Room.databaseBuilder(context.getApplicationContext(), MediaXDatabase.class, DATABASE_NAME).build();
                 }
             }
         }

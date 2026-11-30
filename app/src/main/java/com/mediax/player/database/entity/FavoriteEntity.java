@@ -1,9 +1,6 @@
 package com.mediax.player.database.entity;
-
 import androidx.annotation.NonNull;
-import androidx.room.Entity;
-import androidx.room.PrimaryKey;
-
+import androidx.room.*;
 @Entity(tableName = "favorites")
 public class FavoriteEntity {
     @PrimaryKey @NonNull public String mediaUri = "";

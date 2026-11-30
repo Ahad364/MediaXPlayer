@@ -20,6 +20,7 @@ public class VideoAdapter extends ListAdapter<VideoItem, RecyclerView.ViewHolder
 
     public interface OnVideoClickListener {
         void onVideoClick(@NonNull VideoItem item);
+        void onVideoOptionsClick(@NonNull VideoItem item);
     }
 
     private static final int TYPE_GRID = 1;
@@ -46,13 +47,8 @@ public class VideoAdapter extends ListAdapter<VideoItem, RecyclerView.ViewHolder
     }
 
     private static final DiffUtil.ItemCallback<VideoItem> DIFF = new DiffUtil.ItemCallback<VideoItem>() {
-        @Override
-        public boolean areItemsTheSame(@NonNull VideoItem o, @NonNull VideoItem n) {
-            return o.id == n.id;
-        }
-
-        @Override
-        public boolean areContentsTheSame(@NonNull VideoItem o, @NonNull VideoItem n) {
+        @Override public boolean areItemsTheSame(@NonNull VideoItem o, @NonNull VideoItem n) { return o.id == n.id; }
+        @Override public boolean areContentsTheSame(@NonNull VideoItem o, @NonNull VideoItem n) {
             return o.contentUri.equals(n.contentUri) && o.title.equals(n.title) && o.sizeBytes == n.sizeBytes;
         }
     };
@@ -61,9 +57,7 @@ public class VideoAdapter extends ListAdapter<VideoItem, RecyclerView.ViewHolder
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
-        if (viewType == TYPE_GRID) {
-            return new GridHolder(ItemVideoGridBinding.inflate(inflater, parent, false));
-        }
+        if (viewType == TYPE_GRID) return new GridHolder(ItemVideoGridBinding.inflate(inflater, parent, false));
         return new ListHolder(ItemVideoListBinding.inflate(inflater, parent, false));
     }
 
@@ -79,6 +73,10 @@ public class VideoAdapter extends ListAdapter<VideoItem, RecyclerView.ViewHolder
             b.tvMeta.setText(item.folderName + " • " + TimeFormatter.formatFileSize(item.sizeBytes));
             loader.loadVideoThumbnail(b.getRoot().getContext(), b.ivThumb, item.id, item.contentUri, R.drawable.ic_nav_video);
             b.getRoot().setOnClickListener(v -> listener.onVideoClick(item));
+            b.getRoot().setOnLongClickListener(v -> {
+                listener.onVideoOptionsClick(item);
+                return true;
+            });
         } else if (holder instanceof ListHolder) {
             ItemVideoListBinding b = ((ListHolder) holder).binding;
             b.tvTitle.setText(item.title);
@@ -87,22 +85,20 @@ public class VideoAdapter extends ListAdapter<VideoItem, RecyclerView.ViewHolder
             b.tvFolder.setText(item.folderName);
             loader.loadVideoThumbnail(b.getRoot().getContext(), b.ivThumb, item.id, item.contentUri, R.drawable.ic_nav_video);
             b.getRoot().setOnClickListener(v -> listener.onVideoClick(item));
+            b.getRoot().setOnLongClickListener(v -> {
+                listener.onVideoOptionsClick(item);
+                return true;
+            });
         }
     }
 
     static final class GridHolder extends RecyclerView.ViewHolder {
         final ItemVideoGridBinding binding;
-        GridHolder(ItemVideoGridBinding b) {
-            super(b.getRoot());
-            this.binding = b;
-        }
+        GridHolder(ItemVideoGridBinding b) { super(b.getRoot()); this.binding = b; }
     }
 
     static final class ListHolder extends RecyclerView.ViewHolder {
         final ItemVideoListBinding binding;
-        ListHolder(ItemVideoListBinding b) {
-            super(b.getRoot());
-            this.binding = b;
-        }
+        ListHolder(ItemVideoListBinding b) { super(b.getRoot()); this.binding = b; }
     }
 }

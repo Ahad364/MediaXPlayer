@@ -1,5 +1,2 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <dimen name="screen_padding">24dp</dimen>
-    <dimen name="card_radius">20dp</dimen>
-</resources>
+<resources><dimen name="screen_padding">24dp</dimen><dimen name="card_radius">20dp</dimen></resources>

@@ -26,15 +26,7 @@ public class MediaXApplication extends Application {
         ThemeManager.applyAppNightMode(preferenceManager.getSelectedThemeId());
     }
 
-    public AppExecutors getAppExecutors() {
-        return appExecutors;
-    }
-
-    public PreferenceManager getPreferenceManager() {
-        return preferenceManager;
-    }
-
-    public MediaXDatabase getDatabase() {
-        return database;
-    }
+    public AppExecutors getAppExecutors() { return appExecutors; }
+    public PreferenceManager getPreferenceManager() { return preferenceManager; }
+    public MediaXDatabase getDatabase() { return database; }
 }

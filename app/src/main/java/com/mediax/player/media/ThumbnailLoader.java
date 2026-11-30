@@ -2,6 +2,7 @@ package com.mediax.player.media;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.MediaStore;
@@ -13,9 +14,13 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 
 import com.mediax.player.data.AppExecutors;
+import com.mediax.player.database.MediaXDatabase;
+import com.mediax.player.database.entity.CustomCoverEntity;
+
+import java.io.File;
 
 /**
- * Memory-bounded LruCache thumbnail loader using Scoped Storage APIs on background threads.
+ * Memory-bounded LruCache thumbnail loader honoring Room Custom Video Covers first.
  */
 public final class ThumbnailLoader {
 
@@ -38,12 +43,14 @@ public final class ThumbnailLoader {
     public static ThumbnailLoader getInstance(@NonNull AppExecutors executors) {
         if (instance == null) {
             synchronized (ThumbnailLoader.class) {
-                if (instance == null) {
-                    instance = new ThumbnailLoader(executors);
-                }
+                if (instance == null) instance = new ThumbnailLoader(executors);
             }
         }
         return instance;
+    }
+
+    public void evictVideo(@NonNull String uriString) {
+        cache.remove("vid_" + uriString);
     }
 
     public void loadVideoThumbnail(@NonNull Context context,
@@ -64,15 +71,22 @@ public final class ThumbnailLoader {
         executors.mediaScanIO().execute(() -> {
             Bitmap loaded = null;
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    loaded = appCtx.getContentResolver().loadThumbnail(Uri.parse(uriString), new Size(320, 180), null);
-                } else {
-                    loaded = MediaStore.Video.Thumbnails.getThumbnail(
-                            appCtx.getContentResolver(),
-                            mediaId,
-                            MediaStore.Video.Thumbnails.MINI_KIND,
-                            null
-                    );
+                CustomCoverEntity custom = MediaXDatabase.getInstance(appCtx).customCoverDao().findByUri(uriString);
+                if (custom != null && !custom.coverFilePath.isEmpty()) {
+                    File file = new File(custom.coverFilePath);
+                    if (file.exists()) {
+                        BitmapFactory.Options opts = new BitmapFactory.Options();
+                        opts.inSampleSize = 2;
+                        loaded = BitmapFactory.decodeFile(file.getAbsolutePath(), opts);
+                    }
+                }
+                if (loaded == null) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        loaded = appCtx.getContentResolver().loadThumbnail(Uri.parse(uriString), new Size(320, 180), null);
+                    } else {
+                        loaded = MediaStore.Video.Thumbnails.getThumbnail(
+                                appCtx.getContentResolver(), mediaId, MediaStore.Video.Thumbnails.MINI_KIND, null);
+                    }
                 }
             } catch (Exception ignored) {
             }
