@@ -10,22 +10,23 @@ import com.mediax.player.*;
 import com.mediax.player.data.PreferenceManager;
 import com.mediax.player.databinding.FragmentSettingsBinding;
 import com.mediax.player.theme.ThemeRegistry;
+import com.mediax.player.ui.music.EqualizerActivity;
 import com.mediax.player.utils.PermissionManager;
 import com.mediax.player.viewmodel.MainViewModel;
 public class SettingsFragment extends Fragment {
     private FragmentSettingsBinding binding; private MainViewModel viewModel;
     @Nullable @Override public View onCreateView(@NonNull LayoutInflater i, @Nullable ViewGroup c, @Nullable Bundle b) { binding = FragmentSettingsBinding.inflate(i, c, false); return binding.getRoot(); }
     @Override public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
+        super.onViewCreated(view, savedInstanceState); viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
         binding.cardThemes.setOnClickListener(v -> startActivity(new Intent(requireContext(), ThemesActivity.class)));
         binding.cardCustomization.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomizationActivity.class)));
+        binding.cardEqualizer.setOnClickListener(v -> startActivity(new Intent(requireContext(), EqualizerActivity.class)));
+        binding.cardStats.setOnClickListener(v -> startActivity(new Intent(requireContext(), PlaybackStatsActivity.class)));
         binding.cardAbout.setOnClickListener(v -> new MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.app_name).setMessage(getString(R.string.about_body_format, BuildConfig.VERSION_NAME)).setPositiveButton(android.R.string.ok, null).show());
         binding.cardResetCustomization.setOnClickListener(v -> confirmReset());
     }
     @Override public void onResume() {
-        super.onResume();
-        if (binding == null) return;
+        super.onResume(); if (binding == null) return;
         PreferenceManager prefs = ((MediaXApplication) requireActivity().getApplication()).getPreferenceManager();
         binding.tvActiveThemeSubtitle.setText(ThemeRegistry.findById(prefs.getSelectedThemeId()).displayName);
         binding.tvPermissionSubtitle.setText(PermissionManager.hasAnyMediaPermission(requireContext()) ? R.string.status_permission_granted : R.string.status_permission_missing);

@@ -34,7 +34,6 @@ public class PreferenceManager {
     private static final String KEY_HOME_RECENT = "home_show_recent";
     private static final String KEY_HOME_QUICK_ACTIONS = "home_show_quick_actions";
 
-    // Phase 3 Video Gesture & Resume Preferences
     private static final String KEY_GESTURE_BRIGHTNESS = "gesture_brightness";
     private static final String KEY_GESTURE_VOLUME = "gesture_volume";
     private static final String KEY_GESTURE_SEEK = "gesture_seek";
@@ -42,6 +41,14 @@ public class PreferenceManager {
     private static final String KEY_GESTURE_PINCH_ZOOM = "gesture_pinch_zoom";
     private static final String KEY_DOUBLE_TAP_SECONDS = "double_tap_seconds";
     private static final String KEY_AUTO_RESUME_VIDEO = "auto_resume_video";
+
+    // Phase 4 Audio Effects & Playback Preferences
+    private static final String KEY_EQ_ENABLED = "audio_eq_enabled";
+    private static final String KEY_EQ_PRESET = "audio_eq_preset";
+    private static final String KEY_EQ_BANDS_CSV = "audio_eq_bands_csv";
+    private static final String KEY_BASS_STRENGTH = "audio_bass_strength";
+    private static final String KEY_CROSSFADE_SEC = "audio_crossfade_sec";
+    private static final String KEY_VISUALIZER_ENABLED = "audio_visualizer_enabled";
 
     private final SharedPreferences prefs;
 
@@ -83,6 +90,19 @@ public class PreferenceManager {
     public boolean isAutoResumeVideo() { return prefs.getBoolean(KEY_AUTO_RESUME_VIDEO, true); }
     public void setAutoResumeVideo(boolean enabled) { prefs.edit().putBoolean(KEY_AUTO_RESUME_VIDEO, enabled).apply(); }
 
+    public boolean isEqEnabled() { return prefs.getBoolean(KEY_EQ_ENABLED, false); }
+    public void setEqEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_EQ_ENABLED, enabled).apply(); }
+    public int getEqPresetIndex() { return prefs.getInt(KEY_EQ_PRESET, 0); }
+    public void setEqPresetIndex(int index) { prefs.edit().putInt(KEY_EQ_PRESET, index).apply(); }
+    @NonNull public String getEqBandsCsv() { return prefs.getString(KEY_EQ_BANDS_CSV, ""); }
+    public void setEqBandsCsv(@NonNull String csv) { prefs.edit().putString(KEY_EQ_BANDS_CSV, csv).apply(); }
+    public int getBassBoostStrength() { return prefs.getInt(KEY_BASS_STRENGTH, 0); }
+    public void setBassBoostStrength(int strength) { prefs.edit().putInt(KEY_BASS_STRENGTH, Math.max(0, Math.min(1000, strength))).apply(); }
+    public int getCrossfadeSeconds() { return prefs.getInt(KEY_CROSSFADE_SEC, 0); }
+    public void setCrossfadeSeconds(int seconds) { prefs.edit().putInt(KEY_CROSSFADE_SEC, Math.max(0, Math.min(10, seconds))).apply(); }
+    public boolean isVisualizerEnabled() { return prefs.getBoolean(KEY_VISUALIZER_ENABLED, false); }
+    public void setVisualizerEnabled(boolean enabled) { prefs.edit().putBoolean(KEY_VISUALIZER_ENABLED, enabled).apply(); }
+
     public void resetCustomizationPreferences() {
         prefs.edit()
                 .putString(KEY_THEME_ID, ThemeRegistry.THEME_MIDNIGHT_PURPLE)
@@ -99,6 +119,11 @@ public class PreferenceManager {
                 .putBoolean(KEY_GESTURE_PINCH_ZOOM, true)
                 .putInt(KEY_DOUBLE_TAP_SECONDS, 10)
                 .putBoolean(KEY_AUTO_RESUME_VIDEO, true)
+                .putBoolean(KEY_EQ_ENABLED, false)
+                .putInt(KEY_EQ_PRESET, 0)
+                .putString(KEY_EQ_BANDS_CSV, "")
+                .putInt(KEY_BASS_STRENGTH, 0)
+                .putInt(KEY_CROSSFADE_SEC, 0)
                 .apply();
     }
 }

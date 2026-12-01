@@ -10,18 +10,13 @@ import com.mediax.player.ui.onboarding.OnboardingActivity;
 public class SplashActivity extends AppCompatActivity {
     private boolean keepSplash = true;
     @Override protected void onCreate(Bundle savedInstanceState) {
-        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
-        splashScreen.setKeepOnScreenCondition(() -> keepSplash);
+        SplashScreen ss = SplashScreen.installSplashScreen(this); ss.setKeepOnScreenCondition(() -> keepSplash);
         super.onCreate(savedInstanceState);
-        ActivitySplashBinding binding = ActivitySplashBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
-        MediaXApplication app = (MediaXApplication) getApplication();
-        keepSplash = false;
-        binding.splashContainer.setAlpha(0f);
-        binding.splashContainer.animate().alpha(1f).setDuration(350L).start();
+        ActivitySplashBinding b = ActivitySplashBinding.inflate(getLayoutInflater()); setContentView(b.getRoot());
+        MediaXApplication app = (MediaXApplication) getApplication(); keepSplash = false;
+        b.splashContainer.setAlpha(0f); b.splashContainer.animate().alpha(1f).setDuration(350L).start();
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            startActivity(app.getPreferenceManager().isOnboardingCompleted() ? new Intent(this, MainActivity.class) : new Intent(this, OnboardingActivity.class));
-            finish();
+            startActivity(app.getPreferenceManager().isOnboardingCompleted() ? new Intent(this, MainActivity.class) : new Intent(this, OnboardingActivity.class)); finish();
         }, 650L);
     }
 }

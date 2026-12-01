@@ -4,3 +4,5 @@
 -dontwarn androidx.room.paging.**
 -keep class com.mediax.player.model.** { *; }
 -keep class com.mediax.player.video.** { *; }
+-keep class com.mediax.player.music.** { *; }
+-keep class com.google.common.util.concurrent.** { *; }

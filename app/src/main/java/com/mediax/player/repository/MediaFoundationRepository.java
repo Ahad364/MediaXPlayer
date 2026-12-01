@@ -20,6 +20,7 @@ import com.mediax.player.database.entity.CustomCoverEntity;
 import com.mediax.player.database.entity.FavoriteEntity;
 import com.mediax.player.database.entity.MediaHistoryEntity;
 import com.mediax.player.database.entity.PlaylistEntity;
+import com.mediax.player.database.entity.PlaylistItemEntity;
 import com.mediax.player.database.entity.VideoBookmarkEntity;
 import com.mediax.player.media.MediaLibraryScanner;
 import com.mediax.player.media.ThumbnailLoader;
@@ -46,6 +47,7 @@ public class MediaFoundationRepository {
     public interface FavoriteCallback { void onResult(boolean isFavorite); }
     public interface PositionCallback { void onPosition(long positionMs); }
     public interface SimpleCallback { void onComplete(boolean success); }
+    public interface AudioListCallback { void onLoaded(@NonNull List<AudioItem> items); }
 
     private final Context appContext;
     private final AppExecutors executors;
@@ -80,9 +82,7 @@ public class MediaFoundationRepository {
         return resultLiveData;
     }
 
-    public LiveData<Result<List<VideoItem>>> loadVideos(@NonNull String query,
-                                                        @NonNull String sortOrder,
-                                                        @NonNull String filterMode) {
+    public LiveData<Result<List<VideoItem>>> loadVideos(@NonNull String query, @NonNull String sortOrder, @NonNull String filterMode) {
         MutableLiveData<Result<List<VideoItem>>> liveData = new MutableLiveData<>();
         liveData.setValue(Result.loading(null));
         executors.mediaScanIO().execute(() -> {
@@ -102,9 +102,7 @@ public class MediaFoundationRepository {
                 for (VideoItem item : all) {
                     if (!q.isEmpty()
                             && !item.title.toLowerCase(Locale.ROOT).contains(q)
-                            && !item.folderName.toLowerCase(Locale.ROOT).contains(q)) {
-                        continue;
-                    }
+                            && !item.folderName.toLowerCase(Locale.ROOT).contains(q)) continue;
                     if (!matchesVideoFilter(item, filterMode, favUris)) continue;
                     filtered.add(item);
                 }
@@ -118,21 +116,13 @@ public class MediaFoundationRepository {
 
     private boolean matchesVideoFilter(@NonNull VideoItem item, @NonNull String filterMode, @NonNull Set<String> favUris) {
         switch (filterMode) {
-            case PreferenceManager.FILTER_HD_720:
-                return item.getMinDimension() >= 720;
-            case PreferenceManager.FILTER_FHD_1080:
-                return item.getMinDimension() >= 1080;
-            case PreferenceManager.FILTER_UHD_4K:
-                return Math.max(item.width, item.height) >= 3840 || item.getMinDimension() >= 2160;
-            case PreferenceManager.FILTER_SHORT:
-                return item.durationMs > 0 && item.durationMs < 300_000L;
-            case PreferenceManager.FILTER_LONG:
-                return item.durationMs >= 1_200_000L;
-            case PreferenceManager.FILTER_FAVORITES:
-                return favUris.contains(item.contentUri);
-            case PreferenceManager.FILTER_ALL:
-            default:
-                return true;
+            case PreferenceManager.FILTER_HD_720: return item.getMinDimension() >= 720;
+            case PreferenceManager.FILTER_FHD_1080: return item.getMinDimension() >= 1080;
+            case PreferenceManager.FILTER_UHD_4K: return Math.max(item.width, item.height) >= 3840 || item.getMinDimension() >= 2160;
+            case PreferenceManager.FILTER_SHORT: return item.durationMs > 0 && item.durationMs < 300_000L;
+            case PreferenceManager.FILTER_LONG: return item.durationMs >= 1_200_000L;
+            case PreferenceManager.FILTER_FAVORITES: return favUris.contains(item.contentUri);
+            default: return true;
         }
     }
 
@@ -168,6 +158,15 @@ public class MediaFoundationRepository {
         return liveData;
     }
 
+    public void loadAllAudioSyncAsync(@NonNull AudioListCallback callback) {
+        executors.mediaScanIO().execute(() -> {
+            List<AudioItem> list = PermissionManager.hasAudioPermission(appContext)
+                    ? MediaLibraryScanner.scanAudio(appContext, database.hiddenFolderDao().getHiddenBucketIdsSync())
+                    : Collections.emptyList();
+            executors.mainThread().execute(() -> callback.onLoaded(list));
+        });
+    }
+
     public LiveData<Result<List<FolderItem>>> loadFolders(@NonNull String sortOrder) {
         MutableLiveData<Result<List<FolderItem>>> liveData = new MutableLiveData<>();
         liveData.setValue(Result.loading(null));
@@ -175,11 +174,9 @@ public class MediaFoundationRepository {
             try {
                 List<String> hidden = database.hiddenFolderDao().getHiddenBucketIdsSync();
                 List<VideoItem> videos = PermissionManager.hasVideoPermission(appContext)
-                        ? MediaLibraryScanner.scanVideos(appContext, hidden, sortOrder)
-                        : Collections.emptyList();
+                        ? MediaLibraryScanner.scanVideos(appContext, hidden, sortOrder) : Collections.emptyList();
                 List<AudioItem> audios = PermissionManager.hasAudioPermission(appContext)
-                        ? MediaLibraryScanner.scanAudio(appContext, hidden)
-                        : Collections.emptyList();
+                        ? MediaLibraryScanner.scanAudio(appContext, hidden) : Collections.emptyList();
                 liveData.postValue(Result.success(MediaLibraryScanner.aggregateFolders(videos, audios)));
             } catch (Exception e) {
                 liveData.postValue(Result.error(ErrorHandler.resolveMessage(appContext, e), Collections.emptyList()));
@@ -190,8 +187,31 @@ public class MediaFoundationRepository {
 
     public LiveData<List<MediaHistoryEntity>> observeRecentHistory(int limit) { return database.mediaHistoryDao().observeRecent(limit); }
     public LiveData<Integer> observeFavoritesCount() { return database.favoriteDao().observeCount(); }
+    public LiveData<List<FavoriteEntity>> observeFavorites() { return database.favoriteDao().observeAll(); }
     public LiveData<List<PlaylistEntity>> observePlaylists() { return database.playlistDao().observeAllPlaylists(); }
+    public LiveData<List<PlaylistItemEntity>> observePlaylistItems(long playlistId) { return database.playlistDao().observeItems(playlistId); }
     public LiveData<List<VideoBookmarkEntity>> observeBookmarks(@NonNull String mediaUri) { return database.videoBookmarkDao().observeForVideo(mediaUri); }
+
+    public void addTrackToPlaylist(long playlistId, @NonNull String uri, @NonNull String title) {
+        executors.diskIO().execute(() -> {
+            int count = database.playlistDao().countItemsSync(playlistId);
+            PlaylistItemEntity item = new PlaylistItemEntity();
+            item.playlistId = playlistId;
+            item.mediaUri = uri;
+            item.title = title;
+            item.sortOrder = count;
+            item.addedAt = System.currentTimeMillis();
+            database.playlistDao().insertItem(item);
+        });
+    }
+
+    public void removePlaylistItem(long itemId) {
+        executors.diskIO().execute(() -> database.playlistDao().deleteItemById(itemId));
+    }
+
+    public void deletePlaylist(long playlistId) {
+        executors.diskIO().execute(() -> database.playlistDao().deletePlaylist(playlistId));
+    }
 
     public void addVideoBookmark(@NonNull String mediaUri, long positionMs, @NonNull String label) {
         executors.diskIO().execute(() -> {
@@ -221,27 +241,15 @@ public class MediaFoundationRepository {
     public void saveCustomVideoCover(@NonNull String mediaUri, @NonNull Uri pickedImageUri, @NonNull SimpleCallback callback) {
         executors.diskIO().execute(() -> {
             try (InputStream in = appContext.getContentResolver().openInputStream(pickedImageUri)) {
-                if (in == null) {
-                    executors.mainThread().execute(() -> callback.onComplete(false));
-                    return;
-                }
+                if (in == null) { executors.mainThread().execute(() -> callback.onComplete(false)); return; }
                 Bitmap bmp = BitmapFactory.decodeStream(in);
-                if (bmp == null) {
-                    executors.mainThread().execute(() -> callback.onComplete(false));
-                    return;
-                }
+                if (bmp == null) { executors.mainThread().execute(() -> callback.onComplete(false)); return; }
                 File coversDir = new File(appContext.getFilesDir(), "covers");
                 if (!coversDir.exists()) coversDir.mkdirs();
                 File outFile = new File(coversDir, UUID.randomUUID().toString() + ".jpg");
-                try (FileOutputStream fos = new FileOutputStream(outFile)) {
-                    bmp.compress(Bitmap.CompressFormat.JPEG, 85, fos);
-                } finally {
-                    bmp.recycle();
-                }
+                try (FileOutputStream fos = new FileOutputStream(outFile)) { bmp.compress(Bitmap.CompressFormat.JPEG, 85, fos); } finally { bmp.recycle(); }
                 CustomCoverEntity old = database.customCoverDao().findByUri(mediaUri);
-                if (old != null && !old.coverFilePath.isEmpty()) {
-                    new File(old.coverFilePath).delete();
-                }
+                if (old != null && !old.coverFilePath.isEmpty()) new File(old.coverFilePath).delete();
                 CustomCoverEntity entity = new CustomCoverEntity();
                 entity.mediaUri = mediaUri;
                 entity.coverFilePath = outFile.getAbsolutePath();
@@ -258,9 +266,7 @@ public class MediaFoundationRepository {
     public void removeCustomVideoCover(@NonNull String mediaUri, @NonNull SimpleCallback callback) {
         executors.diskIO().execute(() -> {
             CustomCoverEntity old = database.customCoverDao().findByUri(mediaUri);
-            if (old != null && !old.coverFilePath.isEmpty()) {
-                new File(old.coverFilePath).delete();
-            }
+            if (old != null && !old.coverFilePath.isEmpty()) new File(old.coverFilePath).delete();
             database.customCoverDao().deleteByUri(mediaUri);
             ThumbnailLoader.getInstance(executors).evictVideo(mediaUri);
             executors.mainThread().execute(() -> callback.onComplete(true));
@@ -281,8 +287,7 @@ public class MediaFoundationRepository {
         });
     }
 
-    public void recordPlaybackHistory(@NonNull String uri, @NonNull String mediaType, @NonNull String title,
-                                      long durationMs, long positionMs) {
+    public void recordPlaybackHistory(@NonNull String uri, @NonNull String mediaType, @NonNull String title, long durationMs, long positionMs) {
         executors.diskIO().execute(() -> {
             MediaHistoryEntity existing = database.mediaHistoryDao().findByUri(uri);
             MediaHistoryEntity entity = existing != null ? existing : new MediaHistoryEntity();
@@ -311,10 +316,7 @@ public class MediaFoundationRepository {
                 database.favoriteDao().removeFavorite(uri);
             } else {
                 FavoriteEntity fav = new FavoriteEntity();
-                fav.mediaUri = uri;
-                fav.mediaType = mediaType;
-                fav.title = title;
-                fav.addedAt = System.currentTimeMillis();
+                fav.mediaUri = uri; fav.mediaType = mediaType; fav.title = title; fav.addedAt = System.currentTimeMillis();
                 database.favoriteDao().addFavorite(fav);
             }
             boolean nextState = !currentlyFav;

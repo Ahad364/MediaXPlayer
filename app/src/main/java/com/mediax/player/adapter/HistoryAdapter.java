@@ -14,13 +14,12 @@ public class HistoryAdapter extends ListAdapter<MediaHistoryEntity, HistoryAdapt
         @Override public boolean areItemsTheSame(@NonNull MediaHistoryEntity o, @NonNull MediaHistoryEntity n) { return o.mediaUri.equals(n.mediaUri); }
         @Override public boolean areContentsTheSame(@NonNull MediaHistoryEntity o, @NonNull MediaHistoryEntity n) { return o.lastPlayedAt == n.lastPlayedAt && o.lastPositionMs == n.lastPositionMs && o.title.equals(n.title); }
     };
-    @NonNull @Override public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) { return new Holder(ItemHistoryCardBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false)); }
-    @Override public void onBindViewHolder(@NonNull Holder holder, int position) {
-        MediaHistoryEntity item = getItem(position);
-        holder.binding.tvHistoryTitle.setText(item.title);
-        holder.binding.tvHistorySubtitle.setText(item.mediaType + " • " + TimeFormatter.formatDuration(item.lastPositionMs) + " / " + TimeFormatter.formatDuration(item.durationMs));
-        holder.binding.ivHistoryIcon.setImageResource("AUDIO".equals(item.mediaType) ? R.drawable.ic_nav_music : R.drawable.ic_nav_video);
-        holder.binding.getRoot().setOnClickListener(v -> listener.onHistoryClick(item));
+    @NonNull @Override public Holder onCreateViewHolder(@NonNull ViewGroup p, int vt) { return new Holder(ItemHistoryCardBinding.inflate(LayoutInflater.from(p.getContext()), p, false)); }
+    @Override public void onBindViewHolder(@NonNull Holder h, int pos) {
+        MediaHistoryEntity item = getItem(pos); h.binding.tvHistoryTitle.setText(item.title);
+        h.binding.tvHistorySubtitle.setText(item.mediaType + " • " + TimeFormatter.formatDuration(item.lastPositionMs) + " / " + TimeFormatter.formatDuration(item.durationMs));
+        h.binding.ivHistoryIcon.setImageResource("AUDIO".equals(item.mediaType) ? R.drawable.ic_nav_music : R.drawable.ic_nav_video);
+        h.binding.getRoot().setOnClickListener(v -> listener.onHistoryClick(item));
     }
-    static final class Holder extends RecyclerView.ViewHolder { final ItemHistoryCardBinding binding; Holder(ItemHistoryCardBinding b) { super(b.getRoot()); this.binding = b; } }
+    static final class Holder extends RecyclerView.ViewHolder { final ItemHistoryCardBinding binding; Holder(ItemHistoryCardBinding b) { super(b.getRoot()); binding = b; } }
 }

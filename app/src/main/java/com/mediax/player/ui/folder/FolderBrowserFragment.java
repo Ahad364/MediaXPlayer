@@ -18,24 +18,16 @@ public class FolderBrowserFragment extends Fragment {
     private FragmentFolderBrowserBinding binding; private MainViewModel viewModel; private FolderAdapter adapter;
     @Nullable @Override public View onCreateView(@NonNull LayoutInflater i, @Nullable ViewGroup c, @Nullable Bundle b) { binding = FragmentFolderBrowserBinding.inflate(i, c, false); return binding.getRoot(); }
     @Override public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-        viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
-        adapter = new FolderAdapter(folder -> new MaterialAlertDialogBuilder(requireContext()).setTitle(folder.name).setMessage(getString(R.string.folder_detail_format, folder.videoCount, folder.audioCount, TimeFormatter.formatFileSize(folder.totalSizeBytes))).setPositiveButton(android.R.string.ok, null).show());
-        binding.rvFolders.setLayoutManager(new LinearLayoutManager(requireContext()));
-        binding.rvFolders.setAdapter(adapter);
+        super.onViewCreated(view, savedInstanceState); viewModel = new ViewModelProvider(requireActivity()).get(MainViewModel.class);
+        adapter = new FolderAdapter(f -> new MaterialAlertDialogBuilder(requireContext()).setTitle(f.name).setMessage(getString(R.string.folder_detail_format, f.videoCount, f.audioCount, TimeFormatter.formatFileSize(f.totalSizeBytes))).setPositiveButton(android.R.string.ok, null).show());
+        binding.rvFolders.setLayoutManager(new LinearLayoutManager(requireContext())); binding.rvFolders.setAdapter(adapter);
         binding.swipeRefresh.setOnRefreshListener(() -> viewModel.refreshMediaSummary());
-        viewModel.getFolders().observe(getViewLifecycleOwner(), this::renderFolders);
+        viewModel.getFolders().observe(getViewLifecycleOwner(), this::render);
     }
-    private void renderFolders(@NonNull Result<List<FolderItem>> result) {
-        if (binding == null) return;
-        binding.swipeRefresh.setRefreshing(result.isLoading());
-        List<FolderItem> items = result.getData();
-        if (items == null || items.isEmpty()) {
-            binding.rvFolders.setVisibility(View.GONE); binding.tvEmptyState.setVisibility(View.VISIBLE);
-            binding.tvEmptyState.setText(PermissionManager.hasAnyMediaPermission(requireContext()) ? R.string.empty_folders_message : R.string.permission_media_rationale_short);
-        } else {
-            binding.tvEmptyState.setVisibility(View.GONE); binding.rvFolders.setVisibility(View.VISIBLE); adapter.submitList(items);
-        }
+    private void render(@NonNull Result<List<FolderItem>> r) {
+        if (binding == null) return; binding.swipeRefresh.setRefreshing(r.isLoading()); List<FolderItem> items = r.getData();
+        if (items == null || items.isEmpty()) { binding.rvFolders.setVisibility(View.GONE); binding.tvEmptyState.setVisibility(View.VISIBLE); binding.tvEmptyState.setText(PermissionManager.hasAnyMediaPermission(requireContext()) ? R.string.empty_folders_message : R.string.permission_media_rationale_short); }
+        else { binding.tvEmptyState.setVisibility(View.GONE); binding.rvFolders.setVisibility(View.VISIBLE); adapter.submitList(items); }
     }
     @Override public void onDestroyView() { super.onDestroyView(); binding = null; }
 }

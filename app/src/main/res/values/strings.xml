@@ -6,7 +6,7 @@
     <string name="onboard_title_1">Pro Video Experience</string>
     <string name="onboard_desc_1">Enjoy Media3 playback, subtitles, audio sync, A-B repeat, and smart gestures.</string>
     <string name="onboard_title_2">Rich Music &amp; Playlists</string>
-    <string name="onboard_desc_2">Browse songs, albums, artists, and build custom playlists stored locally on your device.</string>
+    <string name="onboard_desc_2">Background MediaSession playback, equalizer presets, bass boost, visualizer, and playlists.</string>
     <string name="onboard_title_3">Privacy-First &amp; Original Themes</string>
     <string name="onboard_desc_3">Scoped storage permissions, 10+ dark-first themes, and zero unauthorized tracking.</string>
     <string name="action_skip">Skip</string>
@@ -31,12 +31,13 @@
     <string name="empty_videos_message">No videos match the current filter.</string>
     <string name="empty_music_message">No audio tracks found on this device.</string>
     <string name="empty_playlists_message">No playlists yet. Tap Create Playlist to add one.</string>
+    <string name="empty_favorites_audio">No favorite songs yet.</string>
+    <string name="empty_playlist_items">This playlist has no tracks yet. Tap Add Songs.</string>
     <string name="empty_folders_message">No media folders found.</string>
     <string name="folder_detail_format">Videos: %1$d
 Audio tracks: %2$d
 Total size: %3$s</string>
 
-    <!-- Video Filters & Custom Covers -->
     <string name="filter_all">All</string>
     <string name="filter_short">Under 5m</string>
     <string name="filter_long">20m+</string>
@@ -49,7 +50,6 @@ Total size: %3$s</string>
     <string name="msg_added_favorite">Added to Favorites</string>
     <string name="msg_removed_favorite">Removed from Favorites</string>
 
-    <!-- Music Tabs & Playlists -->
     <string name="tab_songs">Songs</string>
     <string name="tab_albums">Albums</string>
     <string name="tab_artists">Artists</string>
@@ -57,8 +57,15 @@ Total size: %3$s</string>
     <string name="action_create_playlist">Create Playlist</string>
     <string name="hint_playlist_name">Playlist name</string>
     <string name="action_create">Create</string>
+    <string name="action_add_to_playlist">Add to Playlist</string>
+    <string name="msg_added_to_playlist">Added to playlist</string>
+    <string name="action_play_all">Play All</string>
+    <string name="action_add_songs">Add Songs</string>
+    <string name="action_play_now">Play Now</string>
+    <string name="action_remove_from_playlist">Remove from Playlist</string>
+    <string name="action_delete_playlist">Delete Playlist</string>
+    <string name="msg_confirm_delete_playlist">Delete this playlist permanently?</string>
 
-    <!-- Sorting & Actions -->
     <string name="action_sort_by">Sort by</string>
     <string name="action_toggle_layout">Toggle grid or list</string>
     <string name="sort_date_newest">Date added (Newest)</string>
@@ -66,7 +73,7 @@ Total size: %3$s</string>
     <string name="sort_size_largest">File size (Largest)</string>
     <string name="sort_duration_longest">Duration (Longest)</string>
 
-    <!-- Phase 3 Video Player -->
+    <!-- Video & Music Player -->
     <string name="action_lock">Lock</string>
     <string name="action_unlock">Unlock</string>
     <string name="action_reset_zoom">Reset Zoom</string>
@@ -100,20 +107,50 @@ Total size: %3$s</string>
     <string name="title_now_playing">Now Playing</string>
     <string name="error_playback_unsupported">This media format or codec is not supported by your device.</string>
 
+    <!-- Phase 4 Music Effects, Visualizer, Lyrics, Sleep Timer, Stats -->
+    <string name="title_equalizer">Equalizer &amp; Audio Effects</string>
+    <string name="pref_enable_equalizer">Enable Hardware Equalizer</string>
+    <string name="msg_eq_start_music_first">Start playing a song first to bind hardware Equalizer &amp; Bass Boost bands.</string>
+    <string name="msg_eq_hardware_unavailable">Hardware Equalizer is not exposed on this device.</string>
+    <string name="label_bass_boost">Bass Boost</string>
+    <string name="label_crossfade_gapless">Track Transition (Crossfade / Gapless)</string>
+    <string name="label_gapless_active">0s — Gapless Playback Active</string>
+    <string name="label_crossfade_seconds">Crossfade: %1$d seconds</string>
+    <string name="title_visualizer">Audio Visualizer</string>
+    <string name="title_visualizer_permission">Audio Visualizer Permission</string>
+    <string name="msg_visualizer_permission_rationale">Android requires microphone permission to read live audio FFT spectrum data for the Visualizer. No audio is recorded.</string>
+    <string name="msg_visualizer_permission_denied">Visualizer disabled without audio spectrum permission.</string>
+    <string name="msg_visualizer_unavailable">Visualizer is not supported for this audio session.</string>
+    <string name="title_lyrics">Lyrics</string>
+    <string name="msg_no_lyrics_loaded">No synced lyrics loaded yet. Tap below to pick a local .LRC file.</string>
+    <string name="action_load_lrc">Load Local .LRC Lyrics</string>
+    <string name="msg_lyrics_loaded">Loaded %1$d lyric lines</string>
+    <string name="title_sleep_timer">Sleep Timer</string>
+    <string name="sleep_off">Off</string>
+    <string name="sleep_end_of_track">End of current track</string>
+    <string name="msg_sleep_timer_set">Sleep Timer: %1$s</string>
+    <string name="title_playback_stats">Playback Statistics</string>
+    <string name="label_weekly_stats">Last 7 Days</string>
+    <string name="label_monthly_stats">Last 30 Days</string>
+    <string name="stats_summary_fmt">Video: %1$s • Audio: %2$s • Completed: %3$d</string>
+    <string name="action_reset_stats">Reset Statistics</string>
+    <string name="msg_confirm_reset_stats">Clear all viewing and listening history statistics?</string>
+
     <!-- Tools Hub -->
-    <string name="tools_subtitle">Modular utility suite rolling out across upcoming phases</string>
+    <string name="tools_subtitle">Audio effects, analytics &amp; modular utility suite</string>
+    <string name="tool_eq_ready">Hardware Equalizer Presets, Bass Boost &amp; Crossfade</string>
+    <string name="tool_stats_ready">Weekly &amp; monthly viewing and listening time</string>
     <string name="tool_wifi_share">Local Wi-Fi &amp; QR Sharing</string>
     <string name="tool_phase_7">Scheduled for Phase 7 — Tokenized LAN transfer &amp; QR pairing</string>
     <string name="tool_private_vault">Private Encrypted Vault &amp; App Lock</string>
     <string name="tool_phase_8">Scheduled for Phase 8 — Android Keystore AES-256-GCM + Biometrics</string>
     <string name="tool_video_to_audio">Video-to-Audio &amp; Format Converter</string>
-    <string name="tool_video_compressor">Video Compressor</string>
     <string name="tool_phase_9">Scheduled for Phase 9 — Media3 Transformer background conversion</string>
     <string name="tool_network_cast">Network Stream, Cast &amp; Android Auto</string>
     <string name="tool_phase_10">Scheduled for Phase 10 — Google Cast SDK &amp; MediaLibraryService</string>
-    <string name="tool_roadmap_note">This screen lists genuine module integration targets without placeholder or fake outputs.</string>
+    <string name="tool_roadmap_note">This screen lists genuine module integration targets without placeholder outputs.</string>
 
-    <!-- Settings, Themes & Gestures -->
+    <!-- Settings -->
     <string name="title_themes">Themes &amp; Appearance</string>
     <string name="label_dynamic_color">Use Wallpaper Dynamic Colors (Android 12+)</string>
     <string name="title_customization">Home, Gestures &amp; Privacy</string>

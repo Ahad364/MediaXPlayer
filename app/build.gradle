@@ -11,8 +11,8 @@ android {
         applicationId "com.mediax.player"
         minSdk 24
         targetSdk 36
-        versionCode 3
-        versionName "1.0.0-phase3"
+        versionCode 4
+        versionName "1.0.0-phase4"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -78,12 +78,13 @@ dependencies {
 
     implementation 'androidx.work:work-runtime:2.12.0'
 
-    // Phase 3: AndroidX Media3 Video Playback Engine
+    // Phase 3 & 4: AndroidX Media3 Video & Music Engines
     def media3_version = '1.11.1'
     implementation "androidx.media3:media3-exoplayer:$media3_version"
     implementation "androidx.media3:media3-exoplayer-hls:$media3_version"
     implementation "androidx.media3:media3-exoplayer-dash:$media3_version"
     implementation "androidx.media3:media3-ui:$media3_version"
+    implementation "androidx.media3:media3-session:$media3_version"
     implementation "androidx.media3:media3-common:$media3_version"
 
     testImplementation 'junit:junit:4.13.2'

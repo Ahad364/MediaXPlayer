@@ -7,6 +7,5 @@ import java.util.List;
 public interface VideoBookmarkDao {
     @Insert long insert(VideoBookmarkEntity bookmark);
     @Query("SELECT * FROM video_bookmarks WHERE mediaUri = :uri ORDER BY positionMs ASC") LiveData<List<VideoBookmarkEntity>> observeForVideo(String uri);
-    @Query("SELECT * FROM video_bookmarks WHERE mediaUri = :uri ORDER BY positionMs ASC") List<VideoBookmarkEntity> listForVideoSync(String uri);
     @Query("DELETE FROM video_bookmarks WHERE id = :id") void deleteById(long id);
 }

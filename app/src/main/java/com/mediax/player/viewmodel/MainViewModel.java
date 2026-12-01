@@ -12,6 +12,7 @@ import androidx.lifecycle.Transformations;
 import com.mediax.player.MediaXApplication;
 import com.mediax.player.data.PreferenceManager;
 import com.mediax.player.data.Result;
+import com.mediax.player.database.entity.FavoriteEntity;
 import com.mediax.player.database.entity.MediaHistoryEntity;
 import com.mediax.player.database.entity.PlaylistEntity;
 import com.mediax.player.model.AudioItem;
@@ -70,9 +71,11 @@ public class MainViewModel extends AndroidViewModel {
     public LiveData<Result<List<FolderItem>>> getFolders() { return folders; }
     public LiveData<List<MediaHistoryEntity>> observeRecentHistory() { return mediaRepository.observeRecentHistory(12); }
     public LiveData<Integer> observeFavoritesCount() { return mediaRepository.observeFavoritesCount(); }
+    public LiveData<List<FavoriteEntity>> observeFavorites() { return mediaRepository.observeFavorites(); }
     public LiveData<List<PlaylistEntity>> observePlaylists() { return mediaRepository.observePlaylists(); }
 
     public void createPlaylist(@NonNull String name) { mediaRepository.createPlaylist(name, "AUDIO"); }
+    public void addTrackToPlaylist(long playlistId, @NonNull String uri, @NonNull String title) { mediaRepository.addTrackToPlaylist(playlistId, uri, title); }
     public void setVideoSearchQuery(@NonNull String query) { videoQuery.setValue(query); }
     public void setAudioSearchQuery(@NonNull String query) { audioQuery.setValue(query); }
     public void setVideoFilterMode(@NonNull String filterMode) { videoFilterMode.setValue(filterMode); }

@@ -2,9 +2,4 @@ package com.mediax.player.database.entity;
 import androidx.annotation.NonNull;
 import androidx.room.*;
 @Entity(tableName = "hidden_folders")
-public class HiddenFolderEntity {
-    @PrimaryKey @NonNull public String bucketId = "";
-    @NonNull public String folderPath = "";
-    @NonNull public String displayName = "";
-    public long hiddenAt;
-}
+public class HiddenFolderEntity { @PrimaryKey @NonNull public String bucketId = ""; @NonNull public String folderPath = ""; @NonNull public String displayName = ""; public long hiddenAt; }
